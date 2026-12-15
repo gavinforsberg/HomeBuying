@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Hearth · Illinois home budget</title>
+  <style>/* STYLES */</style>
+</head>
+<body>
+  <!-- ICONS -->
+  <template id="art"><!-- HOUSE --></template>
+  <a class="skip" href="#content">Skip to the budget</a>
+  <header class="top">
+    <div class="wrap bar">
+      <button class="brand" type="button" data-page="home" aria-label="Hearth overview">
+        <svg width="39" height="39" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M3 18 20 3l17 15v15c0 1.8-1.5 3-3 3H6c-1.6 0-3-1.2-3-3Z" fill="#145948"/>
+          <path d="M10 29V20L20 11l10 9v9" stroke="#f9f8ef" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M16 22h3.3v3.3H16zm4.8 0H24v3.3h-3.2zM16 26.8h3.3V30H16zm4.8 0H24V30h-3.2z" fill="#ffce7e"/>
+        </svg>
+        Hearth
+      </button>
+      <nav aria-label="Budget pages" id="nav"></nav>
+      <div class="tools">
+        <span id="saveStatus" role="status"></span>
+        <div class="pop"><button type="button" class="btn" id="fileToggle" data-menu="files" aria-controls="files" aria-expanded="false"></button>
+          <div class="menu right" id="files" hidden></div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="content" tabindex="-1">
+    <div id="warning" role="alert" hidden></div>
+    <div id="toolbar" class="toolbar"></div>
+    <div id="page"></div>
+    <noscript>Open this file in a browser with JavaScript enabled to calculate your budget.</noscript>
+    <footer>
+      <span>Hearth &nbsp; / &nbsp; Illinois home budget</span>
+      <button class="link" data-action="help" type="button">Calculations &amp; Illinois resources</button>
+    </footer>
+  </main>
+  <div id="paper"></div>
+  <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+  <input type="file" hidden id="openBackup" accept=".json,application/json">
+  <div id="toast" hidden role="status"></div>
+  <script>/* MODEL */</script>
+  <script>/* APP */</script>
+</body>
+</html>

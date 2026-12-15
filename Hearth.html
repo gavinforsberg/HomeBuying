@@ -1,0 +1,1716 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Hearth · Illinois home budget</title>
+  <style>/* Page and navigation */
+:root {
+  --ink:#182f2a; --text:#374a44; --muted:#5e706a; --green:#155d49;
+  --deep:#124535; --line:#dfe5df; --mint:#eaf4ee; --warn:#aa3b2f;
+  --card:0 2px 4px #253e3110,0 1px 1px #253e3103;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,"Helvetica Neue",Arial,sans-serif;
+  font-size:15px; color:var(--ink); background:#f6f7f3;
+  font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,select,input[type=checkbox]{cursor:pointer}
+button{background:none;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:left;line-height:1.3;transition:background .15s,color .15s,box-shadow .15s}
+button:active{transform:translateY(1px)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #418d7988;outline-offset:3px}
+:focus:not(:focus-visible){outline:none}
+a,.link{color:var(--green);font-weight:600;text-decoration:none}
+a .icon{vertical-align:middle;margin-left:3px}
+a:hover,.link:hover{text-decoration:underline;text-underline-offset:3px}
+.link{font-size:14px;gap:6px}
+.icon{stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85;fill:none;flex:none}
+[hidden],#paper{display:none!important}
+.sr,.skip:not(:focus){position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap}
+.skip:focus{position:fixed;top:6px;left:8px;padding:10px;background:white;z-index:20}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.bar,.tools,.actions,nav,.toolbar,.heading,.subrow,.label,.line,.place,.progress-title,.note,.check,.tally,footer{display:flex;align-items:center}
+.bar,.toolbar,.heading,.subrow,.label,.line,footer,.tally,.progress-title{justify-content:space-between}
+.bar{height:76px;gap:24px}
+.brand{color:var(--deep);font:700 31px Georgia,serif;letter-spacing:-1.45px;gap:9px}
+nav{height:100%;gap:clamp(18px,2.4vw,36px)}
+nav button{height:100%;font-weight:540;color:#56655f;position:relative;letter-spacing:-.12px;white-space:nowrap;font-size:14.5px}
+nav button[aria-current],nav button:hover{color:var(--green)}
+nav button[aria-current]{font-weight:650}
+nav button[aria-current]:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;border-radius:3px 3px 0 0;background:var(--green)}
+.tools{gap:22px}
+#saveStatus{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap}
+#saveStatus svg{color:#44836c}
+.btn{background:white;border:1px solid #d3dcd6;border-radius:9px;min-height:40px;padding:9px 15px;font-size:14px;font-weight:580;box-shadow:0 1px 2px #162e2310;white-space:nowrap}
+.btn:hover,.iconbtn:hover,.item:hover,.step:hover,.chip:hover{background:#f0f5f1}
+.btn.primary,.btn.primary:hover,.btn.remove{background:var(--green);color:#fff;border-color:transparent}
+.btn.primary:hover{background:var(--deep)}
+.btn.remove{background:var(--warn)}
+#fileToggle{min-height:37px;padding:7px 12px}
+.actions{gap:10px;flex:none}
+.toolbar{padding:32px 0 25px;gap:20px}
+.chooser{min-width:0}
+h1{font:normal 38px/1.14 Georgia,serif;color:#183b30;letter-spacing:-1.4px}
+h1 button{max-width:100%;font:inherit;letter-spacing:inherit;gap:13px}
+h1 button span{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+h1 .icon{color:#4a695d;margin-top:6px}
+.pop{position:relative}
+.menu{position:absolute;top:calc(100% + 10px);left:0;z-index:10;background:white;box-shadow:0 12px 32px #193c2c22,0 3px 8px #1a2e2710;border-radius:13px;border:1px solid var(--line);padding:6px;width:215px}
+.menu.right{left:auto;right:0}
+.planmenu{width:min(320px,90vw)}
+.planlist{max-height:38vh;overflow:auto}
+.item{font-size:14px;display:flex;justify-content:flex-start;width:100%;gap:12px;border-radius:7px;padding:11px;overflow-wrap:anywhere}
+.selected{background:var(--mint);color:var(--green);font-weight:600}
+hr{border:none;margin:6px 0;border-top:1px solid var(--line)}
+.caption,.place{text-transform:uppercase;font-size:12px;letter-spacing:1.3px;font-weight:680;color:#286550;gap:5px}
+.caption{margin:10px 12px;color:var(--muted)}
+.danger,.bad,.error{color:var(--warn)!important}
+#warning,.note,.balance{border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.45}
+#warning{margin-top:20px;background:#fff1d4;color:#714908}
+#toast{position:fixed;z-index:20;bottom:22px;left:50%;transform:translateX(-50%);border-radius:10px;color:white;background:#193d31;padding:12px 18px;font-size:14px;box-shadow:0 5px 20px #12382d29;max-width:90%;width:max-content}
+/* Overview */
+.columns{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(390px,1fr);align-items:start;gap:24px}
+.stack{display:flex;flex-direction:column;gap:22px;min-width:0}
+.card,.hero,.stats{background:white;border:1px solid var(--line);box-shadow:var(--card);border-radius:17px;min-width:0}
+.card{padding:25px 27px;scroll-margin-top:16px}
+.hero{overflow:hidden;border-color:#d6e5d9}
+.landscape{background:linear-gradient(112deg,#e5f2e8,#dceddf 56%,#d1e7da);position:relative;min-height:194px;display:flex;align-items:center;isolation:isolate}
+.illustration{position:absolute;right:0;bottom:0;width:65%;height:auto;max-height:112%;z-index:-1}
+.hero-copy{padding:23px 0 25px 29px;width:48%;color:#124536}
+.intro{font:normal 31px/1.1 Georgia,serif;color:#103e31;margin:12px 0 10px;letter-spacing:-1px}
+.hero p{max-width:252px;color:#415d52;line-height:1.5;font-size:15px}
+.place{font-size:11.5px;letter-spacing:1.55px}
+.big{font-size:clamp(35px,3.4vw,46px);font-weight:650;letter-spacing:-1.9px;line-height:1.2;overflow-wrap:anywhere;margin-top:8px}
+.big.smaller{font-size:clamp(23px,2.45vw,33px)}
+.big small{font-size:16px;font-weight:500;letter-spacing:0;color:#44695c;white-space:nowrap}
+.subtitle{font-size:15px;color:#375e50;font-weight:510;margin-top:2px}
+.hero .link{margin-top:15px;font-size:13.5px}
+.parts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:20px 5px}
+.parts div{display:flex;flex-direction:column;gap:4px;padding:0 0 0 clamp(10px,1.7vw,24px);font-size:13px;color:var(--muted);border-left:1px solid var(--line)}
+.parts div:first-child{border:none}
+.parts strong{font-size:17px;color:var(--ink);font-weight:620;overflow-wrap:anywhere}
+.heading,.subrow,.label{gap:10px}
+.heading{margin-bottom:21px}
+h2,h3{letter-spacing:-.45px;line-height:1.25}
+.heading h2{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:625}
+.heading h2 .icon{color:var(--green)}
+h3{font-size:16px;font-weight:610;letter-spacing:-.12px}
+.line{font-size:14.5px;min-height:24px;gap:12px;color:var(--text)}
+.line>span,.line>strong{min-width:0;overflow-wrap:anywhere}
+.line strong{font-weight:580;color:var(--ink);text-align:right}
+.lines,.compact,.legend{display:grid;gap:13px}
+.total,.ruled,.subrow,.category{border-top:1px solid var(--line);padding-top:18px}
+.total,.ruled{margin-top:18px}
+.lines .total{margin-top:5px}
+.total,.total strong{font-weight:620;color:var(--ink);font-size:16px}
+.stretch{width:100%;margin-top:22px}
+.bad *{color:var(--warn)!important}
+.total+.line{margin-top:10px}
+.progress-title{font-size:13px;color:var(--muted)}
+.progress-title b{font-weight:560;color:var(--green)}
+.progress{display:flex;gap:4px;margin-top:10px}
+.progress i{height:6px;flex:1;border-radius:3px;background:#e8ece8}
+.progress .filled{background:#3b9175}
+.steps{margin:14px -7px 11px}
+.step{display:flex;justify-content:flex-start;align-items:center;text-align:left;gap:13px;border-radius:9px;padding:11px 7px;width:100%;font-weight:580}
+.step>span:nth-child(2){flex:1}
+.step>svg{color:#798982}
+.step small,.balance small{display:block;color:var(--muted);font-weight:400;font-size:13px;line-height:1.35;margin-top:4px}
+.tile{display:grid;place-items:center;width:39px;height:39px;border-radius:11px;color:#21634b;background:#e6f2e9;flex:none}
+.tile1{color:#9d6726;background:#fcf0dc}
+.tile2{color:#395f86;background:#e9f1fa}
+.tile3{color:#725ca2;background:#efedf8}
+.balance{background:#e8f4ec;color:var(--deep);margin-top:19px;padding:16px 17px}
+.balance .line,.balance .line strong{color:var(--deep);font-weight:620;font-size:16px}
+.balance .line strong{letter-spacing:-.5px;font-size:21px}
+.balance.bad{background:#fff1eb}
+.balance.empty{display:flex;align-items:center;gap:11px;font-size:13.5px}
+.chart{display:flex;align-items:center;gap:24px;margin:27px 0}
+.ring{width:39%;position:relative;display:grid;place-items:center}
+.ring svg{width:100%;height:auto;display:block;transform:rotate(-90deg)}
+.ringtext{position:absolute;text-align:center;font-size:12px;color:var(--muted);max-width:72%;overflow-wrap:anywhere}
+.ringtext strong{display:block;font-size:clamp(17px,1.7vw,23px);letter-spacing:-.9px;font-weight:630;line-height:1.25;color:var(--ink)}
+.legend{flex:1;min-width:0}
+.legend .line{font-size:14px;gap:7px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.resources{display:grid;gap:13px;font-size:14px}
+.sticky{position:sticky;top:16px}
+/* Form fields */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px}
+.full{grid-column:1/-1}
+.field{min-width:0}
+.label{min-height:24px;margin-bottom:7px}
+label,.label{font-size:14px;font-weight:555;color:#31483f}
+.inputbox,input[type=text]:not([data-key]){width:100%;min-height:45px;border:1px solid #cfd9d2;box-shadow:0 1px 2px #304b3910;border-radius:9px;background:white}
+.inputbox{display:flex;align-items:center;padding:0 13px;gap:9px;position:relative;font-size:15px;color:#687971}
+.inputbox input,.inputbox select{border:none;outline:none;background:none;flex:1;width:100%;height:43px;padding:0;font-size:16px;font-weight:510;color:var(--ink)}
+.inputbox select{appearance:none;-webkit-appearance:none;padding-right:26px}
+.inputbox.select .icon{position:absolute;right:12px;pointer-events:none}
+.inputbox span{white-space:nowrap}
+.inputbox:focus-within,input[type=text]:not([data-key]):focus{border-color:#328669;outline:none;box-shadow:0 0 0 3px #3f967624}
+.inputbox.invalid{border-color:#c25942}
+input::placeholder{color:#84908b;font-weight:400;font-size:15px;opacity:1}
+input[type=text]:not([data-key]){padding:8px 12px}
+input[type=checkbox]{accent-color:var(--green);width:17px;height:17px;margin:0;flex:none}
+.error,.hint,.tip,.note,.help p{font-size:13.5px;line-height:1.48;color:var(--muted)}
+.hint,.error{margin-top:6px;font-size:12.5px}
+.space{margin-top:14px}
+.note{background:#f4f6f3;align-items:flex-start;gap:9px}
+.note svg{margin-top:2px}
+.seg{display:inline-flex;background:#f3f5f2;border-radius:8px;padding:3px;border:1px solid #e0e6e1;flex:none;gap:2px}
+.seg button{border-radius:6px;justify-content:center;font-weight:550;padding:6px 10px;color:var(--muted);font-size:13px}
+.seg button:hover{color:var(--green)}
+.seg [aria-pressed=true]{color:var(--green);background:white;box-shadow:0 1px 3px #19433226}
+.seg.small{padding:2px;border:0;border-radius:6px;gap:0}
+.seg.small button{width:29px;height:20px;padding:0;border-radius:5px}
+.seg.small [aria-pressed=true]{background:#dcefe4;color:#19593f;box-shadow:none}
+.tally{margin-top:22px;background:#f5f7f4;padding:14px 16px;border-radius:9px;gap:18px}
+.tally .line{flex:1;font-size:14px}
+.tally .line+.line{border-left:1px solid var(--line);padding-left:18px}
+.single .line strong{font-size:17px}
+.calcbox{display:flex;justify-content:center;flex-direction:column;gap:5px;font-size:13px;padding:10px 15px;background:#f1f6f1;color:var(--muted);border-radius:9px}
+.calcbox strong{font-size:19px;color:var(--deep);overflow-wrap:anywhere}
+.check{gap:9px;font-weight:450;margin-top:15px}
+.category{margin-top:20px}
+.category .subrow{padding:0;border:none;margin-bottom:14px}
+.sum{color:var(--green);font-size:16px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{color:#415a4e;padding:6px 10px 6px 7px;gap:4px;border:1px solid var(--line);font-size:13px;border-radius:7px}
+.chip .icon{width:14px;height:14px}
+.custom{background:var(--mint);color:var(--green);font-weight:580}
+.expense{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(90px,29%) auto;gap:11px;align-items:center;margin:10px 0}
+.expense .label{display:none}
+.expense.off .name{text-decoration:line-through}
+.expense.off .field,.expense.off .name{opacity:.65}
+.iconbtn{width:33px;height:33px;border-radius:8px;color:var(--muted);flex:none}
+.expense .iconbtn:hover{color:var(--warn);background:#fbf0eb}
+/* Charts, compare and dialogs */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:25px 0;color:var(--muted);font-size:14px}
+.stats>div{border-left:1px solid var(--line);padding:0 24px}
+.stats>div:first-child{border:none}
+.stats strong{display:block;color:var(--deep);font-size:clamp(20px,2vw,28px);line-height:1.3;letter-spacing:-.8px;overflow-wrap:anywhere;margin-top:5px;font-weight:610}
+.plot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:12px;color:var(--muted)}
+.plot svg{width:100%;height:178px}
+.ylabels,.xlabels{display:flex;justify-content:space-between}
+.ylabels{flex-direction:column;text-align:right}
+.xlabels{grid-column:2}
+.lines+.link,.tip+.link{margin-top:18px}
+.scroll{max-height:65vh;overflow:auto;border-radius:9px;border:1px solid var(--line);margin-top:22px}
+table{border-collapse:separate;border-spacing:0;min-width:100%;font-size:14px;white-space:nowrap}
+td,th{font-weight:460;text-align:right;padding:12px 18px;border-bottom:1px solid #ebefec}
+th{font-weight:560;color:var(--text)}
+tr>:first-child{text-align:left}
+thead th{position:sticky;top:0;background:#f1f5f0;z-index:1}
+tbody tr:last-child>*{border-bottom:0}
+tbody tr:hover{background:#fafbf9}
+.em>*{background:#ebf4ee;color:var(--deep);font-weight:640}
+.compare{max-height:72vh}
+.compare td{min-width:190px}
+.compare tr th:first-child{position:sticky;left:0;background:#f5f7f4}
+.compare thead th:first-child{z-index:2}
+.compare button{max-width:210px;white-space:normal;overflow-wrap:anywhere}
+dialog{color:var(--ink);width:min(535px,93vw);max-height:89vh;overflow:auto;border:1px solid var(--line);border-radius:18px;padding:26px 28px;box-shadow:0 20px 90px #102e252b}
+dialog::backdrop{background:#092d244f;backdrop-filter:blur(3px)}
+dialog .heading{margin-bottom:17px}
+dialog h2{font-size:23px}
+dialog p,dialog li,dialog .check{overflow-wrap:anywhere}
+dialog .end{justify-content:flex-end;margin-top:24px}
+dialog #planName{margin-top:6px}
+dialog #cashLive{margin-top:20px}
+.help{display:grid;gap:10px}
+.help h3:not(:first-child),.help .resources{margin-top:12px}
+footer{padding:26px 0 40px;color:var(--muted);font-size:13px;gap:12px;flex-wrap:wrap}
+footer .link{font-size:13px}
+@media(max-width:1120px){
+  .wrap{width:94%}
+  .bar{gap:16px}
+  #saveStatus{display:none}
+  .columns{gap:18px;grid-template-columns:minmax(0,1.45fr) minmax(355px,1fr)}
+  .card{padding:22px}
+  .stack{gap:18px}
+  .hero-copy{padding-left:22px;width:50%}
+  .chart{gap:15px}
+  .heading h2{font-size:18px;gap:8px}
+  .tally{gap:12px;padding:12px}
+  .tally .line+.line{padding-left:12px}
+  .tally .line{font-size:13px;gap:6px}
+  .parts div{font-size:12px;padding-left:9px}
+  .parts strong{font-size:15px}
+  .grid{gap:16px}
+  .seg button{padding:5px 7px}
+  .heading{flex-wrap:wrap}
+  .intro{font-size:27px}
+}
+@media(max-width:930px){
+  .bar{height:auto;flex-wrap:wrap;gap:0;padding-top:15px}
+  nav{order:3;width:100%;height:53px;justify-content:space-between;margin-top:6px}
+  #saveStatus{display:flex}
+  .columns{grid-template-columns:minmax(0,1fr)}
+  .wrap{width:min(92%,730px)}
+  .card{padding:24px}
+  .sticky{position:static}
+  .landscape{min-height:180px}
+  .hero-copy{padding-left:24px}
+  .chart{gap:30px;max-width:485px;margin-inline:auto}
+  .ring{width:160px}
+  .legend .line{font-size:15px}
+  .intro{font-size:30px}
+  .stats{grid-template-columns:1fr 1fr;gap:20px 0}
+  .stats>div:nth-child(odd){border:none}
+  .big{font-size:37px}
+  .toolbar{padding:24px 0 20px}
+  h1{font-size:32px}
+}
+@media(max-width:635px){
+  .brand{font-size:26px;gap:6px}
+  .brand>svg{width:32px;height:32px}
+  .btn{font-size:13px;padding:8px 11px;min-height:37px;gap:6px}
+  #fileToggle{min-height:34px}
+  .tools{gap:12px}
+  nav{gap:5px;height:50px}
+  nav button{font-size:13px;letter-spacing:-.25px}
+  nav button svg{display:none}
+  .toolbar{flex-wrap:wrap;gap:15px}
+  .stack,.columns{gap:15px}
+  .actions{gap:8px}
+  h1{font-size:29px}
+  .card{padding:19px 17px;border-radius:14px}
+  .heading{margin-bottom:16px}
+  .hero-copy{width:54%;padding:19px 0 21px 18px}
+  .landscape{min-height:166px}
+  .illustration{width:64%}
+  .intro{font-size:25px}
+  .hero p{font-size:13.5px;line-height:1.4}
+  .subtitle,.hero .link{font-size:12px}
+  .hero .link{margin-top:10px}
+  .big{font-size:28px;letter-spacing:-1px}
+  .big small{font-size:13px}
+  .place{font-size:10px}
+  .parts{padding:14px 4px;gap:15px 0}
+  .parts:has(>div:nth-child(4)){grid-template-columns:1fr 1fr;grid-auto-flow:row}
+  .parts strong{font-size:14px}
+  .parts div{padding:0 8px;font-size:11.5px}
+  .grid{gap:12px}
+  .inputbox{padding:0 10px;gap:6px}
+  .inputbox span{font-size:13px}
+  .inputbox input::placeholder{font-size:13px}
+  .inputbox input,.inputbox select{font-size:15px}
+  .label,label{font-size:13px}
+  .label{flex-wrap:wrap;gap:3px;margin-bottom:6px}
+  .seg.small button{width:23px}
+  .tally:not(.single){display:grid;grid-template-columns:1fr 1fr}
+  .tally:not(.single) .line{flex-direction:column;align-items:flex-start}
+  .subrow,.heading{flex-wrap:wrap}
+  .chart{gap:16px}
+  .ring{width:39%}
+  .legend .line{font-size:13px}
+  .legend{gap:7px}
+  .legend i{margin-right:5px}
+  .line{font-size:14px}
+  .stats>div{padding:0 13px;font-size:13px}
+  .stats strong{font-size:18px}
+  .expense{gap:6px;grid-template-columns:auto minmax(0,1fr) minmax(90px,31%) auto}
+  .expense .iconbtn{width:25px}
+  .expense .inputbox{padding:0 6px}
+  .compare tr th:first-child{max-width:125px;white-space:normal}
+  td,th{font-size:13px;padding:10px}
+  .compare td{min-width:145px}
+  dialog{padding:20px}
+  dialog .grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .bar{padding-top:12px}
+  .toolbar{padding:17px 0}
+  .tools{gap:9px}
+  #saveStatus{font-size:11px}
+  .illustration{width:65%;right:-6%}
+  .hero-copy{width:56%}
+  .intro{font-size:23px}
+  .hero p{font-size:13px}
+  .big{font-size:25px}
+  .grid{gap:12px 10px;align-items:end}
+  .field[data-field="insurance"] .inputbox span,.field[data-field="tax"] .inputbox span{display:none}
+  .field[data-field="insurance"] label:after,.field[data-field="tax"] label:after{content:" / yr"}
+  .field[data-field="tax"] label:after{content:""}
+  nav button{font-size:12px}
+}
+@media(max-width:385px){
+  #saveStatus{display:none}
+  nav button{white-space:normal;text-align:center;font-size:11.5px}
+  .grid{grid-template-columns:1fr}
+  .chart{flex-direction:column}
+  .legend{width:100%}
+  .ring{width:150px}
+  .hero-copy{width:60%}
+  .illustration{right:-10%}
+  .intro{font-size:21px}
+  .big{font-size:22px}
+}
+@media print{
+  @page{margin:14mm}
+  body>*:not(#paper){display:none!important}
+  #paper{display:block!important}
+  :root{background:white;color:#121212;font-size:10pt}
+  .papergrid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .stats{box-shadow:none;border-radius:0;padding:12px 0;margin:16px 0;grid-template-columns:repeat(4,1fr)}
+  .stats>div{font-size:9pt;padding:0 8px}
+  .stats strong{font-size:12pt;letter-spacing:0}
+  #paper h1{font-size:22pt;overflow-wrap:anywhere}
+  #paper h2{font-size:12pt;margin-bottom:5px}
+  #paper section{break-inside:avoid;margin-bottom:16px}
+  #paper .line{font-size:9pt;min-height:18px;border-bottom:1px solid #ededed;break-inside:avoid}
+}
+.details{font:inherit;gap:6px}
+.details:hover{text-decoration:underline;text-underline-offset:3px}
+button:disabled{opacity:.52;cursor:default}
+@media screen and (min-width:931px) and (max-width:1050px){
+  .legend .line{font-size:13px}
+  .big{font-size:32px}
+}
+.line>strong{flex-shrink:0;max-width:62%}
+.balance .line{flex-wrap:wrap;gap:4px 10px}
+.balance .line strong{max-width:100%}
+@media(max-width:440px) {
+  .balance .line strong{font-size:18px}
+  .balance .line{font-size:14px}
+  .balance{padding:13px}
+  dialog .actions.end{flex-wrap:wrap}
+  .legend .line strong{max-width:65%}
+}</style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none">
+<symbol id="iLayoutDashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+<symbol id="iWallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="iChartSpline" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7"/></symbol>
+<symbol id="iColumns2" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/></symbol>
+<symbol id="iCheck" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="iCheckCheck" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></symbol>
+<symbol id="iFolderOpen" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="iChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="iCopy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+<symbol id="iPlus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+<symbol id="iArrowRight" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="iArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+<symbol id="iHouse" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="iCoins" viewBox="0 0 24 24"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/></symbol>
+<symbol id="iInfo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+<symbol id="iPencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+<symbol id="iArrowDownToLine" viewBox="0 0 24 24"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></symbol>
+<symbol id="iUpload" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol>
+<symbol id="iPrinter" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+<symbol id="iTrash2" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="iX" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="iCheckCircle2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="iChevronRight" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="iLandmark" viewBox="0 0 24 24"><path d="M10 18v-7"/><path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></symbol>
+<symbol id="iChevronUp" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+<symbol id="iCircleHelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+<symbol id="iCircleAlert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+<symbol id="iCirclePlus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></symbol>
+<symbol id="iCalculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol>
+<symbol id="iCalendarDays" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></symbol>
+<symbol id="iBanknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></symbol>
+<symbol id="iCircleDollarSign" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></symbol>
+<symbol id="iReceiptText" viewBox="0 0 24 24"><path d="M13 16H8"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></symbol>
+<symbol id="iListRestart" viewBox="0 0 24 24"><path d="M21 5H3"/><path d="M7 12H3"/><path d="M7 19H3"/><path d="M12 18a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L11 14"/><path d="M11 10v4h4"/></symbol>
+<symbol id="iSave" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol>
+<symbol id="iDownload" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+<symbol id="iEllipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+<symbol id="iSettings2" viewBox="0 0 24 24"><path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></symbol>
+<symbol id="iCircleMinus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></symbol>
+<symbol id="iCircleCheck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="iChartNoAxesCombined" viewBox="0 0 24 24"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></symbol>
+<symbol id="iFileDown" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></symbol>
+<symbol id="iHandCoins" viewBox="0 0 24 24"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></symbol>
+<symbol id="iMapPin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="iChartPie" viewBox="0 0 24 24"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></symbol>
+<symbol id="iPiggyBank" viewBox="0 0 24 24"><path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z"/><path d="M16 10h.01"/><path d="M2 8v1a2 2 0 0 0 2 2h1"/></symbol>
+<symbol id="iNotebookPen" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></symbol>
+<symbol id="iCircleDashed" viewBox="0 0 24 24"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></symbol>
+<symbol id="iClipboardCheck" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+<symbol id="iBuilding2" viewBox="0 0 24 24"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></symbol>
+<symbol id="iFlaskConical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></symbol>
+<symbol id="iShieldCheck" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="iBadgeDollarSign" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></symbol>
+<symbol id="iArrowUpDown" viewBox="0 0 24 24"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></symbol>
+<symbol id="iRotateCcw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+<symbol id="iReceipt" viewBox="0 0 24 24"><path d="M12 17V7"/><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></symbol>
+<symbol id="iRows3" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M21 9H3"/><path d="M21 15H3"/></symbol>
+<symbol id="iSquarePen" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></symbol>
+</svg>
+  <template id="art"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="illustration" viewBox="0 0 500 240" fill="none">
+  <defs>
+    <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".28" stop-color="white"/></linearGradient>
+    <mask id="soft"><path fill="url(#fade)" d="M0 0h500v240H0z"/></mask>
+    <linearGradient id="side" x2=".75" y2="1"><stop stop-color="#f2d9a7"/><stop offset="1" stop-color="#e2ae76"/></linearGradient>
+    <linearGradient id="roof" x2=".2" y2="1"><stop stop-color="#33645d"/><stop offset="1" stop-color="#174d48"/></linearGradient>
+    <pattern id="boards" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path stroke="#a07047" stroke-opacity=".17" d="M0 5.5h6"/>
+    </pattern>
+    <pattern id="shingle" width="12" height="6" patternUnits="userSpaceOnUse" patternTransform="skewX(-27)">
+      <path d="M0 .5H12M4 0V6" stroke="#a9c5a4" stroke-opacity=".19" stroke-width=".6"/>
+    </pattern>
+    <g id="pine">
+      <path d="M0 0-11 27l6-2-12 21 7-2-12 24 9-3-14 22 27-4 25 4-12-23 8 4-12-24 7 2L5 25l7 2Z" fill="currentColor"/>
+      <path d="M0 0-6 26l6-3-10 20 7-3-11 21 10-3-13 21 17-4Z" fill="white" opacity=".10"/>
+      <path d="M0 59V96" stroke="currentColor" stroke-width="3"/>
+    </g>
+    <g id="pane">
+      <path fill="#fff9e5" d="M-3-3h27v40H-3z"/>
+      <path fill="#204743" d="M0 0h21v34H0z"/>
+      <path fill="#f7c36b" d="M2 2h17v29H2z"/>
+      <path fill="#d99055" d="M2 2h17v8L2 22z"/>
+      <path d="M10.5 0v32M0 14h20" stroke="#244944" stroke-width="2"/>
+      <path d="M-4 35h29" stroke="#faecce" stroke-width="3"/>
+    </g>
+    <g id="tuft" fill="currentColor"><path d="M0 0q-2-13-13-17Q-12-4 0 0M0 0q10-16 0-23Q-5-18 0 0M0 0q12 0 15-14Q4-13 0 0"/></g>
+  </defs>
+  <g mask="url(#soft)">
+    <circle cx="394" cy="73" r="51" fill="#ffcf77"/>
+    <path d="M37 94q8-9 25-9c14-24 43-29 60-3 15-5 32 0 42 12ZM313 46q7-9 19-7 18-25 36-1 13-2 23 8ZM412 96q8-9 22-8 17-22 32 1l31 7Z" fill="#fffdf2" opacity=".96"/>
+    <path d="M0 169Q110 114 195 142T351 145Q431 113 500 125V240H0" fill="#bfd8bf"/>
+    <path d="M0 197Q80 160 203 170T418 151L500 146V240H0" fill="#98bea3"/>
+    <g stroke="#426e61" stroke-width="1.65" stroke-linecap="round">
+      <path d="M162 50q5-2 9 3 1-6 6-7m10-12q5-2 9 3 2-6 7-7m-7 33q4-2 7 2 1-5 6-6"/>
+    </g>
+    <use href="#pine" transform="translate(77 133) scale(.72)" color="#7eab92"/>
+    <use href="#pine" transform="translate(105 114)" color="#6a9b80"/>
+    <use href="#pine" transform="translate(132 79) scale(1.39)" color="#447d66"/>
+    <use href="#pine" transform="translate(162 115) scale(1.05)" color="#67997b"/>
+    <use href="#pine" transform="translate(196 95) scale(1.18)" color="#386f60"/>
+    <use href="#pine" transform="translate(389 103) scale(1.11)" color="#5d9076"/>
+    <use href="#pine" transform="translate(437 85) scale(1.46)" color="#3f7b67"/>
+    <path d="M0 223Q112 197 254 202T500 197v43H0" fill="#89af78"/>
+    <path d="M439 139q-25-25-7-53c-5-22 7-40 28-41 9-23 36-28 53-8v115l-40-2Z" fill="#8baa67"/>
+    <path d="M416 150q-15-20 5-45 7-17 31-15c15-14 28-7 28-7q1-36 27-40v145H403Z" fill="#5a8a5d"/>
+    <path fill="#365f4a" d="M453 221l6-81-19-25 20 19 16-71-7 57 25-25-28 37-4 89Z"/>
+    <path d="M315 93V51h18v41Z" fill="#b96748"/><path d="M315 93V51h7v41Z" fill="#954638"/>
+    <path fill="#f9e7be" d="M312 48h24v6h-24Z"/>
+    <path d="M176 142h224v69H176z" fill="url(#side)"/>
+    <path d="M326 143l46-67 45 67v67h-91z" fill="#fff3d8"/>
+    <path d="M176 145h239v61H176Z" fill="url(#boards)"/>
+    <path d="M164 145l35-68h175l-45 68Z" fill="url(#roof)"/>
+    <path d="M164 145l35-68h175l-45 68Z" fill="url(#shingle)"/>
+    <path d="M164 145h162l47-68 47 68" stroke="#153f39" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M322 146l51-71 50 71" stroke="#fff9e8" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M358 123h30" stroke="#ddb887" stroke-width="3"/>
+    <use href="#pane" transform="translate(366 105) scale(.68)"/>
+    <use href="#pane" x="349" y="158"/><use href="#pane" x="376" y="158"/>
+    <path fill="#1e5045" d="M342 154h5v43h-5zm58 0h5v43h-5z"/>
+    <path d="M197 132l52-65 52 65v32H197Z" fill="#ffefd0"/>
+    <path d="M197 132l52-65 52 65v32H197Z" fill="url(#boards)"/>
+    <path fill="#183e38" d="M184 139l65-84 71 84h-15l-56-69-54 69Z"/>
+    <path d="M182 138l67-82 69 82" stroke="#fff8e8" stroke-width="6" stroke-linejoin="round"/>
+    <use href="#pane" transform="translate(231 101) scale(.77)"/>
+    <use href="#pane" transform="translate(251 101) scale(.77)"/>
+    <path d="M177 153h150v58H177z" fill="#c88755"/>
+    <path d="M180 158h146v48H180z" fill="url(#boards)"/>
+    <use href="#pane" transform="translate(196 164) scale(.91)"/>
+    <use href="#pane" transform="translate(286 164) scale(.91)"/>
+    <path fill="#fff1cf" d="M235 156h32v52h-32Z"/>
+    <path fill="#ab4f34" d="M238 158h26v49h-26Z"/>
+    <path fill="#ffc977" d="M242 162h18v18h-18Z"/>
+    <path stroke="#934632" stroke-width="2" d="M251 162v18m-10-9h20m-16 16v14m11-14v14"/>
+    <circle cx="260" cy="185" r="1.8" fill="#ffdd88"/>
+    <path d="M174 151h155M182 154v54m45-54v54m47-54v54m47-54v54" stroke="#fffbe9" stroke-width="6"/>
+    <path fill="#275950" d="M163 152l16-16h143l18 16Z"/>
+    <path d="M163 152h177" stroke="#153d37" stroke-width="4"/>
+    <path d="M172 209h156m3-1h86" stroke="#765440" stroke-width="6"/>
+    <path d="M228 207h46l6 10h-58Z" fill="#e8c591"/>
+    <path d="M226 211h50m-54 6h58" stroke="#946642" stroke-width="2"/>
+    <path fill="#ffe2ad" d="M229 218h45c1 5 9 7 35 8 21 1 40 6 45 14H222c22-6 52-6 37-9-6-2-40-4-30-13Z"/>
+    <path fill="#427558" d="M48 219q7-18 24-12 11-28 32-18 8-29 34-14 31-4 32 22 23-12 32 1 18-1 19 20Z"/>
+    <path fill="#5c8852" d="M287 214q5-21 20-13 12-21 31-14 21-13 31 12 18-4 24 16Z"/>
+    <path fill="#2d614d" d="M347 219q0-23 19-20c12-20 33-14 38 1 6-20 20-34 43-20 4-22 24-30 38-20l16-13v82Z"/>
+    <path fill="#235346" d="M0 238q29-26 67-17c12-14 33-17 46-9q25-22 43 3 17-6 42 2l32 23H0Zm371 2q1-14 25-14 5-17 23-15 20-31 39-9 11-24 30-20l12 3v55Z"/>
+    <use href="#tuft" transform="translate(458 234) scale(1.6)" color="#91ad68"/>
+    <use href="#tuft" transform="translate(408 238)" color="#668e5b"/>
+    <use href="#tuft" transform="translate(183 220)" color="#d4b554"/>
+    <use href="#tuft" transform="translate(124 238) scale(1.4)" color="#7ea35e"/>
+    <use href="#tuft" transform="translate(362 222) scale(.75)" color="#ffe094"/>
+    <g fill="#f7be69"><circle cx="198" cy="207" r="2.5"/><circle cx="207" cy="213" r="2.5"/><circle cx="317" cy="202" r="2.3"/><circle cx="326" cy="206" r="3"/><circle cx="339" cy="200" r="2.2"/><circle cx="397" cy="208" r="2.5"/><circle cx="386" cy="211" r="2.5"/></g>
+  </g>
+</svg></template>
+  <a class="skip" href="#content">Skip to the budget</a>
+  <header class="top">
+    <div class="wrap bar">
+      <button class="brand" type="button" data-page="home" aria-label="Hearth overview">
+        <svg width="39" height="39" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M3 18 20 3l17 15v15c0 1.8-1.5 3-3 3H6c-1.6 0-3-1.2-3-3Z" fill="#145948"/>
+          <path d="M10 29V20L20 11l10 9v9" stroke="#f9f8ef" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M16 22h3.3v3.3H16zm4.8 0H24v3.3h-3.2zM16 26.8h3.3V30H16zm4.8 0H24V30h-3.2z" fill="#ffce7e"/>
+        </svg>
+        Hearth
+      </button>
+      <nav aria-label="Budget pages" id="nav"></nav>
+      <div class="tools">
+        <span id="saveStatus" role="status"></span>
+        <div class="pop"><button type="button" class="btn" id="fileToggle" data-menu="files" aria-controls="files" aria-expanded="false"></button>
+          <div class="menu right" id="files" hidden></div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="content" tabindex="-1">
+    <div id="warning" role="alert" hidden></div>
+    <div id="toolbar" class="toolbar"></div>
+    <div id="page"></div>
+    <noscript>Open this file in a browser with JavaScript enabled to calculate your budget.</noscript>
+    <footer>
+      <span>Hearth &nbsp; / &nbsp; Illinois home budget</span>
+      <button class="link" data-action="help" type="button">Calculations &amp; Illinois resources</button>
+    </footer>
+  </main>
+  <div id="paper"></div>
+  <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+  <input type="file" hidden id="openBackup" accept=".json,application/json">
+  <div id="toast" hidden role="status"></div>
+  <script>/* Financial model. Inputs are dollars, percentage points and whole years.
+   Null is unknown. Cash flows and amortization settle to integer cents. */
+"use strict";
+const Hearth = (() => {
+  const counties = ("Adams|Alexander|Bond|Boone|Brown|Bureau|Calhoun|Carroll|Cass|Champaign|Christian|Clark|Clay|Clinton|Coles|Cook|Crawford|Cumberland|DeKalb|DeWitt|Douglas|DuPage|Edgar|Edwards|Effingham|Fayette|Ford|Franklin|Fulton|Gallatin|Greene|Grundy|Hamilton|Hancock|Hardin|Henderson|Henry|Iroquois|Jackson|Jasper|Jefferson|Jersey|Jo Daviess|Johnson|Kane|Kankakee|Kendall|Knox|Lake|LaSalle|Lawrence|Lee|Livingston|Logan|Macon|Macoupin|Madison|Marion|Marshall|Mason|Massac|McDonough|McHenry|McLean|Menard|Mercer|Monroe|Montgomery|Morgan|Moultrie|Ogle|Peoria|Perry|Piatt|Pike|Pope|Pulaski|Putnam|Randolph|Richland|Rock Island|Saline|Sangamon|Schuyler|Scott|Shelby|St. Clair|Stark|Stephenson|Tazewell|Union|Vermilion|Wabash|Warren|Washington|Wayne|White|Whiteside|Will|Williamson|Winnebago|Woodford").split("|");
+  const groups = {utilities:"Utilities", living:"Living expenses", debt:"Debt payments"};
+  const household = ["incomeMode","salary","otMode","overtime","hourly","hours","multiplier",
+    "deductions","net","other","expenses","noExpenses"];
+  const choices = {
+    downUnit:["usd","pct"], taxMode:["bill","eav"], incomeMode:["salary","net"],
+    otMode:["fixed","hours"], county:["", ...counties]
+  };
+  const maxPlans = 50;
+  const maxRows = 200;
+  const deepCopy = value => JSON.parse(JSON.stringify(value));
+  const known = (...values) => values.every(Number.isFinite);
+  const cents = v => Math.round(v * 100 + 1e-7);
+  const dollars = v => cents(v) / 100;
+  const add = (...values) => known(...values) ? values.reduce((a,v) => a + cents(v),0) / 100 : null;
+  const subtract = (a,b) => known(a,b) ? (cents(a) - cents(b)) / 100 : null;
+
+  function newPlan(name, source) {
+    const p = {
+      name, county:"", price:null, down:null, downUnit:"usd", rate:null, years:30,
+      taxMode:"bill", tax:null, eav:null, exemptions:0, localRate:null,
+      insurance:null, hoa:0, pmi:0, maintenance:0, extra:0,
+      closing:null, credit:0, assistance:0, moving:0, cash:null,
+      incomeMode:"salary", salary:null, otMode:"fixed", overtime:0, hourly:null,
+      hours:null, multiplier:1.5, deductions:null, net:null, other:0,
+      noExpenses:false, expenses:[]
+    };
+    if (source) for (const key of household) p[key] = deepCopy(source[key]);
+    return p;
+  }
+
+  // Bounds and decimal precision are shared by the form parser and backup reader.
+  function limits(key, p) {
+    if (key === "years") return [50,0];
+    if (key === "rate" || key === "localRate") return [100,6];
+    if (key === "down" && p.downUnit === "pct") return [100,8];
+    if (key === "hours") return [744,4];
+    if (key === "multiplier") return [10,4];
+    return [999999999,2];
+  }
+  function parseInput(text,key,p) {
+    const [max,places] = limits(key,p);
+    const percent = key === "rate" || key === "localRate" || (key === "down" && p.downUnit === "pct");
+    if (text.includes("%") && !percent) return {error:"Choose a percentage field to use %."};
+    if (text.includes("$") && (percent || ["years","hours","multiplier"].includes(key)))
+      return {error:"This field does not take dollars."};
+    const value = text.trim().replace(/^\$\s*/, "").replace(/\s*%$/, "");
+    if (text.trim() === "") return {value:null};
+    if (!/^(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d*)?|\.\d+)$/.test(value))
+      return {error:"Enter a nonnegative number."};
+    const n = Number(value.replace(/,/g,""));
+    if (n > max) return {error:"Maximum " + max.toLocaleString("en-US") + "."};
+    if ((value.split(".")[1] || "").length > places)
+      return {error:places ? "Use up to "+places+" decimal places." : "Use whole years."};
+    return {value:n};
+  }
+
+  function fixedPayment(loan, rate, months) {
+    if (!known(loan,rate,months) || months <= 0) return null;
+    const r = rate / 1200;
+    return dollars(r === 0 ? loan / months : loan * r / -Math.expm1(-months * Math.log1p(r)));
+  }
+  function taxes(p) {
+    // Illinois IDOR PTAX-1-T, p. 42. EAV is already equalized.
+    const base = known(p.eav,p.exemptions) ? Math.max(0, subtract(p.eav,p.exemptions)) : null;
+    const annual = p.taxMode === "bill" ? p.tax :
+      known(base,p.localRate) ? dollars(base * p.localRate / 100) : null;
+    return {base, annual, monthly:annual === null ? null : dollars(annual / 12)};
+  }
+  function calculate(p) {
+    const issues = {};
+    const need = (key,msg="Enter an amount or 0.") => {
+      if (p[key] === null) issues[key] = msg;
+    };
+    const price = p.price > 0 ? p.price : null;
+    if (!price) issues.price = "Enter a price above $0.";
+    need("down");
+    let down = p.downUnit === "usd" ? p.down :
+      known(price,p.down) ? dollars(price * p.down / 100) : null;
+    if (price && down > price) {
+      issues.down = "Down payment exceeds the price.";
+      down = null;
+    }
+    const loan = subtract(price,down);
+    const share = known(price,down) ? down/price*100 : null;
+    const months = p.years > 0 ? p.years * 12 : null;
+    if (loan !== 0) {
+      need("rate","Enter the fixed rate or 0.");
+      if (!months) issues.years = "Enter 1 to 50 whole years.";
+      need("pmi");
+      need("extra");
+    }
+    const pi = loan === 0 ? 0 : fixedPayment(loan,p.rate,months);
+    const firstInterest = loan === 0 ? 0 : known(loan,p.rate) ? dollars(loan * p.rate/1200) : null;
+    const firstPrincipal = subtract(pi,firstInterest);
+    // Do not budget more than the remaining principal on an accelerated payoff.
+    const extra = loan === 0 ? 0 : known(firstPrincipal,p.extra)
+      ? Math.min(p.extra, Math.max(0,subtract(loan,firstPrincipal))) : null;
+    const pmi = loan === 0 ? 0 : p.pmi;
+    const tax = taxes(p);
+    if (p.taxMode === "bill") need("tax");
+    else {
+      need("eav","Enter equalized assessed value.");
+      need("exemptions");
+      need("localRate","Enter the aggregate rate.");
+    }
+    for (const k of ["insurance","maintenance","hoa"]) need(k);
+    const insurance = p.insurance === null ? null : dollars(p.insurance / 12);
+    const piti = add(pi,tax.monthly,insurance);
+    const extras = add(pmi,p.hoa,p.maintenance,extra);
+    const housing = add(piti,extras);
+
+    const ot = p.otMode === "fixed" ? p.overtime :
+      known(p.hourly,p.multiplier,p.hours) ? dollars(p.hourly * p.multiplier * p.hours) : null;
+    const gross = p.salary === null ? null : add(dollars(p.salary / 12),ot);
+    let income = null;
+    if (p.incomeMode === "salary") {
+      need("salary");
+      if (p.otMode === "fixed") need("overtime");
+      else for (const k of ["hourly","hours","multiplier"]) need(k);
+      need("deductions","Use your pay stub, or enter 0 if none.");
+      if (known(gross,p.deductions) && p.deductions > gross)
+        issues.deductions = "Deductions exceed monthly gross pay.";
+      else income = subtract(gross,p.deductions);
+    } else {
+      need("net","Enter your monthly take-home pay.");
+      income = p.net;
+    }
+    need("other");
+    const takeHome = add(income,p.other);
+    const byGroup = {};
+    for (const key of Object.keys(groups)) {
+      const rows = p.expenses.filter(item => item.enabled && item.group === key);
+      byGroup[key] = add(...rows.map(item => item.amount));
+    }
+    const hasExpenses = p.expenses.some(item => item.enabled);
+    const nonHousing = hasExpenses || p.noExpenses ? add(...Object.values(byGroup)) : null;
+    const spent = add(housing,nonHousing);
+    const left = subtract(takeHome,spent);
+    const housingShare = takeHome > 0 && known(housing) ? housing/takeHome*100 : null;
+    const beforeCredits = add(down,p.closing);
+    const credits = add(p.credit,p.assistance);
+    const overCredit = known(credits,beforeCredits) && credits > beforeCredits;
+    if (overCredit) issues.credit = "Credits and assistance exceed the down payment and closing costs.";
+    const atClosing = overCredit ? null : subtract(beforeCredits,credits);
+    const upfront = add(atClosing,p.moving);
+    const savingsLeft = subtract(p.cash,upfront);
+    return {issues,down,loan,share,months,pi,firstInterest,firstPrincipal,extra,pmi,tax,insurance,piti,
+      extras,housing,ot,gross,takeHome,byGroup,nonHousing,spent,left,housingShare,credits,atClosing,upfront,savingsLeft};
+  }
+
+  // One monthly ledger powers both annual totals and the exported schedule.
+  function schedule(p, result = calculate(p), extra = result.extra) {
+    const {loan,pi,months} = result;
+    if (loan === 0) return {rows:[],years:[],interest:0,paid:0};
+    if (!known(loan,pi,months,extra)) return null;
+    const payment = cents(pi) + cents(extra);
+    let balance = cents(loan);
+    let total = 0;
+    const rows = [], years = [];
+    for (let month=1; month<=months && balance>0; month++) {
+      const interest = Math.round(balance * p.rate / 1200 + 1e-7);
+      const principal = month === months ? balance : Math.min(balance,Math.max(0,payment - interest));
+      balance -= principal;
+      total += interest;
+      const row = {period:month, principal:principal/100, interest:interest/100,
+        payment:(principal+interest)/100, balance:balance/100};
+      rows.push(row);
+      if (month%12 === 1) years.push({period:years.length+1,principal:0,interest:0,payment:0});
+      const year = years[years.length-1];
+      for (const k of ["principal","interest","payment"]) year[k] = add(year[k],row[k]);
+      year.balance = row.balance;
+    }
+    return {rows, years, interest:total/100, paid:(total + cents(loan))/100};
+  }
+
+  // Solve at whole-dollar purchase prices using the SAME cent-rounded P&I calculation.
+  // Credit and savings affect upfront cash only, never the requested monthly target.
+  function targetPrice(p, target) {
+    const r = calculate(p);
+    if (!known(r.left,target) || target < 0 || !r.loan) return null;
+    const available = subtract(r.takeHome,add(target,r.nonHousing,r.tax.monthly,r.insurance,
+      p.hoa,p.maintenance,p.pmi,p.extra));
+    if (available<=0) return {available,reason:"The fixed costs and target leave no room for a loan payment."};
+    const principalAt = price => subtract(price,p.downUnit==="pct"?dollars(price*p.down/100):p.down);
+    const fits = price => fixedPayment(principalAt(price),p.rate,r.months)<=available;
+    let lo=p.downUnit==="pct"?0:Math.floor(p.down);
+    let hi=limits("price",p)[0];
+    if (fits(hi)) return {available,reason:"The matching price exceeds the app’s supported range."};
+    while (hi-lo>1) {
+      const mid=Math.floor((lo+hi)/2);
+      if (fits(mid)) lo=mid;
+      else hi=mid;
+    }
+    if (principalAt(lo)<=0) return {available,reason:"No whole-dollar financed purchase fits this target."};
+    const proposal = {...p,price:lo};
+    return {available,price:lo,result:calculate(proposal)};
+  }
+
+  function backup(plans, active) {
+    return JSON.stringify({format:"hearth-il",version:1,plans,active},null,2);
+  }
+  function readBackup(text) {
+    const fail = () => { throw new Error("Select a valid Hearth Illinois backup (version 1)."); };
+    if (typeof text !== "string" || text.length > 5000000) fail();
+    let data;
+    try { data = JSON.parse(text); } catch { fail(); }
+    if (!data || data.format !== "hearth-il" || data.version !== 1 ||
+        !Array.isArray(data.plans) || !data.plans.length || data.plans.length > maxPlans ||
+        !Number.isInteger(data.active) || data.active<0 || data.active>=data.plans.length) fail();
+    const isText = (v,max) => typeof v === "string" && v.length<=max;
+    const validNum = (v,key,p) => {
+      const [limit,places] = limits(key,p);
+      return v===null || (Number.isFinite(v) && v>=0 && v<=limit && Number(v.toFixed(places))===v);
+    };
+    const plans = data.plans.map(item => {
+      if (!item || !isText(item.name,64) || !item.name.trim() || typeof item.noExpenses !== "boolean" ||
+          !Array.isArray(item.expenses) || item.expenses.length > maxRows) fail();
+      const p = newPlan(item.name);
+      for (const key of Object.keys(p)) {
+        if (["expenses","name","noExpenses"].includes(key)) continue;
+        if (choices[key] ? !choices[key].includes(item[key]) : !validNum(item[key],key,item)) fail();
+        p[key] = item[key];
+      }
+      p.noExpenses = item.noExpenses;
+      p.expenses = item.expenses.map(row => {
+        if (!row || !isText(row.name,64) || !Object.keys(groups).includes(row.group) ||
+            !validNum(row.amount,"amount",p) || typeof row.enabled !== "boolean") fail();
+        return {name:row.name,amount:row.amount,group:row.group,enabled:row.enabled};
+      });
+      return p;
+    });
+    return {plans,active:data.active};
+  }
+  return {counties,groups,maxPlans,maxRows,deepCopy,newPlan,limits,parseInput,fixedPayment,taxes,
+    calculate,schedule,targetPrice,backup,readBackup,add,subtract,dollars};
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = Hearth;</script>
+  <script>/* Live updates replace calculated slots, preserving the focused field and selection. */
+(() => {
+  "use strict";
+  const H = Hearth;
+  const $ = sel => document.querySelector(sel);
+  const $$ = sel => Array.from(document.querySelectorAll(sel));
+  const esc = value => String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[c]);
+  const icon = (name,size=18) =>
+    `<svg aria-hidden="true" class="icon" width="${size}" height="${size}"><use href="#i${name}"/></svg>`;
+  const currency = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+  const rounded = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",minimumFractionDigits:0,maximumFractionDigits:0});
+  const known = Number.isFinite;
+  const usd = n => known(n) ? currency.format(n) : "—";
+  const simple = n => known(n) ? rounded.format(n) : "—";
+  const num = (n,d=2) => known(n) ? n.toLocaleString("en-US",{maximumFractionDigits:d}) : "";
+  const pct = n => known(n) ? num(n,3)+"%" : "—";
+  const mark = n => known(n) && n<0 ? "bad" : "";
+  const time = n => n == null ? "—" : [Math.floor(n/12) ? Math.floor(n/12)+" yr" : "", n%12 ? n%12+" mo" : ""].filter(Boolean).join(" ") || "0 mo";
+  const slot = (key,cls="",tag="span") => `<${tag} class="${cls}" data-out="${key}"></${tag}>`;
+  const set = (key,html) => {
+    for (const el of $$(`[data-out="${key}"]`)) if (el.innerHTML!==html) el.innerHTML=html;
+  };
+  const line = (label,value,cls="") => `<div class="line ${cls}"><span>${label}</span><strong>${value}</strong></div>`;
+  const button = (action,label,ico,cls="btn",attrs="") =>
+    `<button type="button" class="${cls}" data-action="${action}" ${attrs}>${ico?icon(ico,cls==="link"?16:17):""}${label}</button>`;
+  const link = (action,label) => button(action,label+icon("ArrowRight",15),null,"link");
+  const outside = (url,label) => `<a target="_blank" rel="noopener noreferrer" href="${url}">${label}${icon("ArrowUpRight",14)}</a>`;
+  const idor = "https://tax.illinois.gov/";
+  const refs = {
+    county:idor+"individuals/illinoiscounties.html",
+    rate:idor+"questionsandanswers/answer.318.html",
+    eav:idor+"content/dam/soi/en/web/tax/localgovernments/property/documents/ptax-1-t.pdf#page=42",
+    loan:"https://idfpr.illinois.gov/finlit101/calculators/basic-mortgage-payment.html",
+    ihda:"https://www.ihda.org/lenders-realtors/lending-programs/",
+    cfpb:"https://www.consumerfinance.gov/owning-a-home/loan-estimate/"
+  };
+  const pages = {
+    home:["LayoutDashboard","Overview"], money:["Wallet","Income & expenses"],
+    loan:["ChartSpline","Loan schedule"], compare:["Columns2","Compare"]
+  };
+  const storageKey = "hearth.illinois.v1";
+  let plans = [H.newPlan("My home budget")], active = 0, page = "home", period = "years";
+  let canSave = true, savedText = null, toastTimer, openMenu, pendingImport;
+  const touched = new Set();
+  const parseErrors = new Map();
+  const plan = () => plans[active];
+  const locationName = p => p.county ? esc(p.county)+" County, IL" : "Illinois";
+  const blank = p => p.price===null && p.rate===null && p.tax===null && p.eav===null && !p.expenses.length && p.salary===null && p.net===null;
+  function notice(message) {
+    $("#toast").textContent = message;
+    $("#toast").hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(() => $("#toast").hidden=true,3200);
+  }
+  function storageOff(message) {
+    canSave=false;
+    $("#saveStatus").innerHTML = icon("CircleAlert",16)+"Session only";
+    $("#warning").hidden=false;
+    $("#warning").textContent = message+" Use File → Export backup to keep changes.";
+  }
+  function load() {
+    try {
+      savedText = localStorage.getItem(storageKey);
+      if (savedText!==null) ({plans,active} = H.readBackup(savedText));
+    } catch {
+      storageOff("Browser storage is unavailable or the saved data could not be read. Existing saved data will be left alone.");
+    }
+  }
+  function save() {
+    if (!canSave) return;
+    try {
+      if (localStorage.getItem(storageKey)!==savedText)
+        return storageOff("Another tab changed this budget. Reopen after exporting your edits.");
+      savedText=H.backup(plans,active);
+      localStorage.setItem(storageKey,savedText);
+      $("#saveStatus").innerHTML=icon("CircleCheck",16)+"Saved locally";
+    } catch { storageOff("Your browser could not save these changes."); }
+  }
+  function example() {
+    const p = Object.assign(H.newPlan("Example home"), {
+      price:320000,down:20,downUnit:"pct",rate:6.25,years:25,tax:6240,insurance:1680,
+      maintenance:225,closing:7200,moving:1800,cash:92000,incomeMode:"net",net:6650
+    });
+    p.expenses = [["Electricity",115,"utilities"],["Water",45,"utilities"],["Internet",60,"utilities"],
+      ["Natural gas",85,"utilities"],["Groceries",510,"living"],["Transportation",220,"living"],
+      ["Personal",280,"living"],["Car loan",365,"debt"]].map(([name,amount,group]) => ({name,amount,group,enabled:true}));
+    return p;
+  }
+  function uniqueName(base,skip=-1) {
+    const taken = s => plans.some((p,i)=> i!==skip && p.name.toLowerCase()===s.toLowerCase());
+    let name=base.slice(0,64), n=2;
+    while (taken(name)) name=base.slice(0,59)+" ("+(n++)+")";
+    return name;
+  }
+  function closeMenu(focus=false) {
+    if (!openMenu) return;
+    const opener = $(`[data-menu="${openMenu}"]`);
+    const menu = $("#"+openMenu);
+    if (menu) menu.hidden=true;
+    if (opener) opener.setAttribute("aria-expanded","false");
+    if (focus && opener) opener.focus();
+    openMenu=null;
+  }
+  function top() {
+    const p=plan();
+    $("#nav").innerHTML=Object.entries(pages).map(([key,[ico,name]]) =>
+      `<button type="button" data-page="${key}" ${key===page?'aria-current="page"':""}>${icon(ico,17)}${name}</button>`).join("");
+    $("#fileToggle").innerHTML=icon("FolderOpen",17)+"File"+icon("ChevronDown",15);
+    $("#files").innerHTML = button("backup","Export backup","Download","item")+
+      button("import","Import plans","Upload","item")+button("print","Print summary","Printer","item")+
+      "<hr>"+button("example","Try example","FlaskConical","item")+button("help","How it works","CircleHelp","item");
+    $("#toolbar").innerHTML = `<div class="pop chooser">
+      <h1><button type="button" data-menu="switcher" aria-label="Switch or manage plans, current plan ${esc(p.name)}" aria-controls="switcher" aria-expanded="false">
+        <span>${esc(p.name)}</span>${icon("ChevronDown",22)}</button></h1>
+      <div class="menu planmenu" id="switcher" hidden>
+        <div class="caption">Your plans</div><div class="planlist">
+        ${plans.map((item,i)=>button("open",esc(item.name),i===active?"Check":"House","item "+(i===active?"selected":""),`data-index="${i}"`)).join("")}</div>
+        <hr>${button("rename","Rename plan","Pencil","item")}
+        ${button("duplicate","Duplicate plan","Copy","item")}
+        ${button("delete",plans.length===1?"Clear plan":"Delete plan","Trash2","item danger")}</div>
+      </div>
+      <div class="actions" id="planActions">
+        ${planActions()}
+      </div>`;
+  }
+  function planActions() {
+    return (blank(plan())&&page==="home" ? button("example","Try example","FlaskConical") : button("duplicate","Duplicate","Copy"))+
+      button("new","New plan","Plus","btn primary");
+  }
+
+  function field(k,label,opts={}) {
+    const {prefix="$",suffix="",placeholder="0",hint="",aux="",wide=false} = opts;
+    const p=plan();
+    const places=H.limits(k,p)[1];
+    const val=opts.expense ? p.expenses[opts.index].amount : p[k];
+    const id="f-"+k;
+    return `<div class="field ${wide?"full":""}" data-field="${k}">
+      <div class="label"><label class="${opts.expense?"sr":""}" for="${id}">${label}</label>${aux}</div>
+      <div class="inputbox">${prefix?`<span>${prefix}</span>`:""}
+      <input type="text" id="${id}" data-key="${k}" inputmode="${places?"decimal":"numeric"}" autocomplete="off"
+        aria-describedby="error-${k}" value="${num(val,places)}" placeholder="${placeholder}" maxlength="22">
+      ${suffix?`<span>${suffix}</span>`:""}</div>
+      <div class="error" id="error-${k}" hidden></div>${hint?`<div class="hint">${hint}</div>`:""}
+    </div>`;
+  }
+  const toggle=(key,options,desc,small=false) => `<div class="seg ${small?"small":""}" role="group" aria-label="${desc}">
+    ${options.map(([k,name])=>`<button type="button" data-toggle="${key}" data-value="${k}" aria-pressed="${(key==="period"?period:plan()[key])===k}">${name}</button>`).join("")}
+  </div>`;
+  const head=(title,ico,action="")=>`<div class="heading"><h2>${ico?icon(ico,21):""}${title}</h2>${action}</div>`;
+  const card=(title,ico,body,action="",id="")=>`<section class="card" ${id?'id="'+id+'"':""}>${head(title,ico,action)}${body}</section>`;
+  function hero() {
+    return `<section class="hero">
+      <div class="landscape">${$("#art").innerHTML}
+        <div class="hero-copy"><div class="place">${icon("MapPin",15)}${slot("place")}</div>
+        ${slot("estimate","","div")}</div>
+      </div>${slot("parts","","div")}
+    </section>`;
+  }
+  function homeFields() {
+    const asPercent=plan().downUnit==="pct";
+    const other=toggle("downUnit",[["usd","$"],["pct","%"]],"Down payment unit",true);
+    const downOptions=asPercent ? {prefix:"",suffix:"%"} : {};
+    return card("Home & loan","House",`<div class="grid">
+      ${field("price","Purchase price",{placeholder:"Enter price"})}
+      ${field("down","Down payment",{...downOptions,aux:other,placeholder:"Enter amount"})}
+      ${field("rate","Fixed interest rate",{prefix:"",suffix:"%",placeholder:"Annual rate"})}
+      ${field("years","Loan term",{prefix:"",suffix:"years",placeholder:"1–50"})}
+    </div>
+    <div class="tally">${line("Loan amount",slot("loan"))}${line("Down payment",slot("share"))}</div>
+    ${slot("mortgageNote","","div")}`, "", "financing");
+  }
+
+  function taxes() {
+    const p=plan(),bill=p.taxMode==="bill";
+    const county=`<div class="field"><div class="label"><label for="county">Illinois county</label></div>
+      <div class="inputbox select"><select id="county"><option value="">Choose county</option>
+        ${H.counties.map(name=>`<option ${p.county===name?"selected":""}>${name}</option>`).join("")}
+      </select>${icon("ChevronDown",16)}</div></div>`;
+    return card("Taxes & insurance","Landmark",`<div class="grid">
+      ${county}${field("insurance","Home insurance",{suffix:"/ year",placeholder:"Annual premium"})}
+      <div class="full subrow"><h3>Illinois property tax</h3>
+        ${toggle("taxMode",[["bill","Annual bill"],["eav","Use EAV"]],"Property tax method")}</div>
+      ${bill ? field("tax","Annual property tax",{placeholder:"Full year",suffix:"/ year"})+`<div class="calcbox">Monthly tax<strong>${slot("tax")}</strong></div>` :
+        `<p class="full tip">Use the parcel’s equalized assessed value (EAV) before exemptions. Enter only exemptions you expect to receive and the combined local tax rate per $100 of taxable EAV.</p>
+        ${field("eav","EAV before exemptions",{placeholder:"Equalized value"})}
+        ${field("exemptions","Exemptions in EAV dollars")}
+        ${field("localRate","Aggregate local tax rate",{prefix:"",suffix:"%",placeholder:"From county bill"})}
+        <div class="calcbox">Annual property tax<strong>${slot("annualTax")}</strong></div>
+        <div class="full compact">${line("Taxable EAV",slot("base"))}${line("Monthly property tax",slot("tax"))}</div>`}
+      <div class="full note">${icon("Info",16)}<div>${bill?
+        "Use the full annual bill or estimate. Check whether the seller’s exemptions will still apply.":
+        "EAV already includes the equalization factor. No assessment percentage or state multiplier is applied here."}
+        ${outside(refs.county,"Find county records")}</div></div>
+    </div>`, "", "taxes");
+  }
+  function optionsCard() {
+    return card("Other monthly costs","Coins",`<div class="grid">
+      ${field("hoa","HOA dues") }${field("pmi","Mortgage insurance (PMI)")}
+      ${field("maintenance","Maintenance reserve") }${field("extra","Extra principal")}
+      <p class="tip full">Enter a monthly amount for each cost you expect. Mortgage insurance and extra principal are excluded on cash purchases.</p>
+    </div>`,"","extras");
+  }
+  function budgetCard() {
+    return `<section class="card budget" id="budget">${head("Monthly budget","ChartPie",page==="home"?link("money","Edit"):"")}
+      ${slot("budget","","div")}</section>`;
+  }
+  function upfrontCard() {
+    return card("Upfront cash","PiggyBank",`<div class="lines">
+      ${line("Down payment",slot("down"))}
+      ${line("Closing costs & prepaids",slot("closing"))}
+      ${line("Credits & assistance",slot("credits"))}
+      ${line("Moving & initial repairs",slot("moving"))}
+      </div>${slot("cashTotals","","div")}
+      ${button("cash","Edit upfront costs","Pencil","btn stretch")}`, "", "upfront");
+  }
+  function overview() {
+    return `<div class="columns">
+      <div class="stack">${hero()}${homeFields()}${taxes()}${optionsCard()}</div>
+      <div class="stack">${budgetCard()}${upfrontCard()}
+        ${card("Illinois resources","MapPin",`<div class="resources">
+          ${outside(refs.county,"County tax offices")}
+          ${outside(refs.ihda,"IHDA homebuyer assistance")}
+          ${outside(refs.loan,"Illinois mortgage calculator")}
+        </div>`)}</div>
+    </div>`;
+  }
+
+  function renderHero(p,r) {
+    set("place",locationName(p));
+    const ready=known(r.housing);
+    const amount=ready?r.housing:r.pi;
+    if (!known(amount)) {
+      set("estimate",`<h2 class="intro">Monthly housing cost</h2>
+        <p>Enter your price and loan terms below to see your monthly estimate.</p>`);
+      set("parts","");
+    } else {
+      const label=ready?"Monthly housing cost":"Principal & interest only";
+      set("estimate",`<div class="big ${amount>99999?"smaller":""}">${usd(amount)}<small> / mo</small></div>
+        <div class="subtitle">${ready?button("details",label+icon("Info",14),null,"details"):label}</div>${ready ?
+          (r.loan>0?link("loan","View loan schedule"):"") : link(known(r.tax.monthly)&&known(r.insurance)?"extras":"taxes","Finish housing costs")}`);
+      const parts=[["Principal & interest",r.pi],["Property tax",r.tax.monthly],["Home insurance",r.insurance]];
+      if (r.extras>0) parts.push(["Other costs",r.extras]);
+      set("parts",`<div class="parts">${parts.map(([name,amt])=>`<div>${name}<strong>${usd(amt)}</strong></div>`).join("")}</div>`);
+    }
+    set("loan",usd(r.loan));
+    set("share",p.downUnit==="pct"?usd(r.down):pct(r.share));
+    set("tax",usd(r.tax.monthly));
+    set("annualTax",usd(r.tax.annual));
+    set("base",usd(r.tax.base));
+    set("mortgageNote",r.loan===0?'<p class="tip space">Cash purchase. Loan charges are excluded.</p>':
+      known(r.share)&&r.share<20&&!p.pmi ? `<p class="tip space">Check whether your lender requires mortgage insurance. ${link("extras","Add PMI")}</p>`:"");
+    set("down",usd(r.down));
+    set("closing",p.closing===null?button("cash","Add estimate",null,"link"):usd(p.closing));
+    set("credits",r.credits===0?"$0.00":usd(known(r.credits)?-r.credits:null));
+    set("moving",usd(p.moving));
+    set("cashTotals",line("Total upfront",usd(r.upfront),"total")+
+      (known(p.cash)?line(r.savingsLeft<0?"Cash shortfall":"Savings left",usd(r.savingsLeft<0?-r.savingsLeft:r.savingsLeft),mark(r.savingsLeft)):"")+
+      (r.issues.credit?`<p class="error">${r.issues.credit}</p>`:""));
+  }
+  const palette=["#16604f","#76ae98","#eba84c","#9a91c9"];
+  function donut(r) {
+    const groups=[["Housing",r.housing],["Living",r.byGroup.living],["Utilities",r.byGroup.utilities],["Debt",r.byGroup.debt]];
+    let offset=0;
+    const segments=groups.map(([,amount],i)=>{
+      if (!amount || !r.spent) return "";
+      const len=amount/r.spent*100;
+      const gap=len===100?0:Math.min(.65,len*.18);
+      const circle=`<circle cx="60" cy="60" r="51" pathLength="100" stroke="${palette[i]}"
+        stroke-dasharray="${len-gap} 100" stroke-dashoffset="${-offset}" />`;
+      offset+=len;
+      return circle;
+    }).join("");
+    return `<div class="chart">
+      <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke-width="14">
+        ${segments||'<circle cx="60" cy="60" r="51" stroke="#ebefec"/>'}</svg>
+        <div class="ringtext"><strong>${simple(r.spent)}</strong>per month</div>
+      </div>
+      <div class="legend">${groups.map(([name,amount],i)=>line(`<i style="background:${palette[i]}"></i>${name}`,usd(amount))).join("")}</div>
+    </div>`;
+  }
+  function budget(p,r) {
+    const rows=[
+      ["House","Home & loan",r.pi,"financing","Price, down payment and rate"],
+      ["ShieldCheck","Taxes & insurance",H.add(r.tax.monthly,r.insurance),"taxes","Annual property costs"],
+      ["Wallet","Take-home pay",r.takeHome,"income","Monthly net income"],
+      ["ReceiptText","Other expenses",r.nonHousing,"expenses","Utilities, living costs and debt"]
+    ];
+    if (known(r.pi)&&r.extras===null) rows.splice(2,0,["Coins","Other housing costs",null,"extras","Check your monthly costs"]);
+    const done=rows.filter(row=>known(row[2])).length;
+    let body;
+    if (!known(r.spent)) {
+      body=`<div class="progress-title"><span>Budget setup</span><b>${done} of ${rows.length} complete</b></div>
+        <div class="progress">${rows.map((row,i)=>`<i class="${i<done?"filled":""}"></i>`).join("")}</div>
+        <div class="steps">${rows.map(([ico,name,amt,action,description],i)=>
+          `<button type="button" class="step" data-action="${action}">
+            <span class="tile tile${i%4}">${icon(ico,19)}</span>
+            <span>${name}<small>${known(amt)?usd(amt)+" / mo":description}</small></span>
+            ${icon(known(amt)?"CircleCheck":"ChevronRight",18)}
+          </button>`).join("")}</div>`;
+    } else {
+      body=donut(r)+`<div class="lines ruled">
+        ${line("Take-home pay",known(r.takeHome)?usd(r.takeHome):link("income","Add income"))}
+        ${line("Monthly expenses",usd(-r.spent||0))}</div>`;
+    }
+    const foot=known(r.left)?`<div class="balance ${mark(r.left)}">${line(r.left<0?"Monthly shortfall":"Left each month",usd(r.left))}
+      ${known(r.housingShare)?`<small>Housing takes ${num(r.housingShare,1)}% of take-home pay.</small>`:""}</div>`:
+      `<div class="balance empty">${icon("Calculator",19)}<span>${known(r.spent)?"Add take-home pay":"Complete your budget"} to see what’s left each month.</span></div>`;
+    const target=known(r.left)&&r.loan>0?button("target","Find a price for my budget","Calculator","btn stretch"):"";
+    set("budget",body+foot+target);
+  }
+  function income() {
+    const p=plan(),salary=p.incomeMode==="salary";
+    const inputs=salary ? `<div class="grid">
+      ${field("salary","Gross annual salary",{placeholder:"Before deductions"})}
+      ${field("deductions","Monthly deductions",{placeholder:"From pay stub",hint:"Include federal and Illinois withholding, benefits and retirement."})}
+      <div class="full subrow"><h3>Overtime</h3>
+      ${toggle("otMode",[["fixed","Monthly pay"],["hours","Rate × hours"]],"Overtime method")}</div>
+      ${p.otMode==="fixed"?field("overtime","Gross monthly overtime"):
+        field("hourly","Base hourly wage")+field("multiplier","Overtime multiplier",{prefix:"",suffix:"×"})+
+        field("hours","Average overtime hours",{prefix:"",suffix:"/ mo"})+
+        `<div class="calcbox">Monthly overtime<strong>${slot("ot")}</strong></div>`}
+      <div class="calcbox">Gross monthly pay<strong>${slot("gross")}</strong></div>
+      ${field("other","Other monthly take-home pay")}</div>`:
+      `<div class="grid">${field("net","Monthly take-home pay",{placeholder:"After deductions"})}
+        ${field("other","Other monthly take-home pay")}
+        <p class="tip full">Include overtime in your take-home pay. Enter only additional after-tax income in the second field.</p></div>`;
+    return card("Income","Wallet",inputs+`<div class="tally single">${line("Total take-home pay",slot("takeHome"))}</div>`,
+      toggle("incomeMode",[["salary","From salary"],["net","Take-home pay"]],"Income source"),"income");
+  }
+  const suggestions={
+    utilities:["Electricity","Water & sewer","Natural gas","Internet","Trash"],
+    living:["Groceries","Dining out","Gasoline","Hobbies","Dental & vision","Vehicle insurance","Health deductible","Savings"],
+    debt:["Student loan","Credit card","Vehicle loan"]
+  };
+  function expenseSection(group,title) {
+    const p=plan();
+    const rows=p.expenses.map((item,i)=>item.group!==group?"":`<div class="expense ${item.enabled?"":"off"}">
+      <input type="checkbox" aria-label="Include expense ${i+1}" data-include="${i}" ${item.enabled?"checked":""}>
+      <input type="text" class="name" maxlength="64" data-name="${i}" aria-label="Expense name ${i+1}" value="${esc(item.name)}" placeholder="Expense name">
+      ${field("row"+i,"Monthly amount for expense "+(i+1),{expense:true,index:i,placeholder:"Amount"})}
+      ${button("remove","", "Trash2","iconbtn",`aria-label="Remove expense ${i+1}" data-index="${i}"`)}
+    </div>`).join("");
+    const chips=suggestions[group].filter(s=>!p.expenses.some(e=>e.group===group && e.name===s));
+    return `<div class="category" id="group-${group}">
+      <div class="subrow"><h3>${title}</h3>${slot(group,"sum")}</div>
+      ${rows}<div class="chips">
+      ${chips.map(s=>button("add",esc(s),"Plus","chip",`data-group="${group}" data-suggestion="${esc(s)}"`)).join("")}
+      ${button("add","Custom","Plus","chip custom",`data-group="${group}"`)}
+      </div></div>`;
+  }
+  function moneyPage() {
+    const p=plan();
+    const expenses=card("Monthly expenses","ReceiptText",`<p class="tip">Choose a suggestion or add a custom expense. Uncheck a row to exclude it. Count purchases just once if you also pay a credit card bill.</p>
+      ${p.expenses.some(item=>item.enabled)?"":`<label class="check"><input type="checkbox" id="noExpenses" ${p.noExpenses?"checked":""}>I have no other monthly expenses.</label>`}
+      ${Object.entries(H.groups).map(([g,title])=>expenseSection(g,title)).join("")}
+      <div class="tally single">${line("Total excluding housing",slot("nonHousing"))}</div>`,"","expenses");
+    return `<div class="columns"><div class="stack">${income()}${expenses}</div><div class="stack sticky">
+      ${budgetCard()}${card("Housing","House",line("Monthly cost",slot("housing")),link("home","Edit"))}
+      </div></div>`;
+  }
+
+  function summary(items) {
+    return `<div class="stats">${items.map(([label,v])=>`<div><span>${label}</span><strong>${v}</strong></div>`).join("")}</div>`;
+  }
+  function curve(loan,ledger) {
+    const n=ledger.rows.length;
+    const points=[0,...ledger.rows.map((_,i)=>i+1)];
+    const x=i=>i/n*700;
+    const y=i=>i===0?5:5+160*(1-ledger.rows[i-1].balance/loan);
+    const path=points.map(i=>(i?"L":"M")+x(i).toFixed(2)+" "+y(i).toFixed(2)).join(" ");
+    return `<div class="plot"><div class="ylabels">${[loan,loan/2,0].map(v=>`<span>${simple(v)}</span>`).join("")}</div>
+      <svg viewBox="0 0 700 170" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#80c7ad" stop-opacity=".52"/><stop offset="1" stop-color="#a4d5c2" stop-opacity=".09"/></linearGradient></defs>
+        <path d="M0 5h700M0 85h700M0 165h700" stroke="#d6dfdc" stroke-dasharray="4 4"/>
+        <path d="${path} L0 165 Z" fill="url(#fill)"/>
+        <path d="${path}" fill="none" stroke="#17745c" stroke-width="3" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="xlabels"><span>Start</span><span>${time(Math.floor(n/2))}</span><span>${time(n)}</span></div>
+    </div>`;
+  }
+  function loanPage() {
+    const p=plan(),r=H.calculate(p),ledger=H.schedule(p,r);
+    if (!ledger || !ledger.rows.length) {
+      const message=r.loan===0?"This purchase is paid in cash. There is no loan to repay.":
+        "Enter the home price, down payment, interest rate and loan term to see the repayment schedule.";
+      return card("Loan schedule","ChartSpline",`<p>${message}</p>${button(r.extra===null&&known(r.pi)?"extras":"financing","Edit loan details","ArrowRight","btn primary")}`);
+    }
+    const baseline=r.extra?H.schedule(p,r,0):ledger;
+    const savings=H.subtract(baseline.interest,ledger.interest);
+    const principal=card("Loan balance","ChartSpline",curve(r.loan,ledger)+
+      `<div class="tip space">The balance reaches zero after ${ledger.rows.length} payment${ledger.rows.length===1?"":"s"}. The last payment adjusts for rounding.</div>`,link("financing","Edit loan"));
+    const start=card("First payment","Banknote",`<div class="lines">
+      ${line("Regular principal",usd(r.firstPrincipal))}
+      ${line("Interest",usd(r.firstInterest))}
+      ${line("Extra principal",usd(r.extra))}
+      ${line("Total to loan",usd(ledger.rows[0].payment),"total")}</div>
+      ${r.extra?`<p class="tip">Extra payments save ${usd(savings)} in interest and shorten the term by ${time(baseline.rows.length-ledger.rows.length)}.</p>`:""}
+      ${link("extra","Adjust extra principal")}`);
+    const annual=period==="years";
+    const detail=`<div class="scroll"><table><thead><tr>
+      <th>${annual?"Year":"Month"}</th><th>Payments</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead>
+      <tbody>${ledger[period].map(row=>`<tr><th>${row.period}</th><td>${usd(row.payment)}</td><td>${usd(row.principal)}</td><td>${usd(row.interest)}</td><td>${usd(row.balance)}</td></tr>`).join("")}
+      </tbody></table></div>`;
+    return `<div class="stack">
+      ${summary([["Original loan",usd(r.loan)],["Time to payoff",time(ledger.rows.length)],["Total interest",usd(ledger.interest)],["Total loan payments",usd(ledger.paid)]])}
+      <div class="columns">${principal}${start}</div>
+      ${card("Loan schedule","Rows3",detail,`<div class="actions">
+        ${toggle("period",[["years","Yearly"],["rows","Monthly"]],"Schedule detail")}
+        ${button("csv","Monthly CSV","Download")}</div>`,"schedule")}
+    </div>`;
+  }
+  function comparison() {
+    const columns=plans.map((p,i)=>{
+      const r=H.calculate(p), s=H.schedule(p,r);
+      return {i,p,r,s};
+    });
+    columns.unshift(...columns.splice(active,1));
+    const rows=[
+      ["Location",({p})=>locationName(p)],["Purchase price",({p})=>usd(p.price)],
+      ["Down payment",({r})=>usd(r.down)],["Loan amount",({r})=>usd(r.loan)],
+      ["Fixed rate",({p,r})=>r.loan===0?"—":pct(p.rate)],["Monthly principal & interest",({r})=>usd(r.pi)],
+      ["Monthly property tax",({r})=>usd(r.tax.monthly)],["Monthly insurance",({r})=>usd(r.insurance)],
+      ["Other housing costs",({r})=>usd(r.extras)],["Monthly housing",({r})=>usd(r.housing),true],
+      ["Other monthly expenses",({r})=>usd(r.nonHousing)],["Monthly take-home pay",({r})=>usd(r.takeHome)],
+      ["Left each month",({r})=>usd(r.left),true],["Cash needed upfront",({r})=>usd(r.upfront)],
+      ["Savings after purchase",({r})=>usd(r.savingsLeft)],["Time to payoff",({s})=>time(s?.rows.length)],
+      ["Total loan interest",({s})=>usd(s?.interest)]
+    ];
+    const table=`<div class="scroll compare"><table><thead><tr><th>Plan</th>
+      ${columns.map(({p,i})=>`<th>${button("open",esc(p.name)+(i===active?icon("Check",15):icon("ArrowUpRight",15)),null,"link",`data-index="${i}"`)}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map(([label,fn,total])=>`<tr class="${total?"em":""}"><th>${label}</th>${columns.map(c=>`<td>${fn(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    return card("Compare plans","Columns2",
+      `<p class="tip">${plans.length===1?"Duplicate this plan to test a different price, rate or down payment side by side.":"Your active plan appears first. Choose any plan name to edit it."} Dashes mark missing or inapplicable amounts.</p>` + table);
+  }
+  function showErrors(r) {
+    for (const input of $$("input[data-key]")) {
+      const key=input.dataset.key;
+      const row=key.startsWith("row")?plan().expenses[Number(key.slice(3))]:null;
+      const needsValue = row && row.enabled && row.amount===null;
+      const issue = parseErrors.get(key) || (needsValue && touched.has(key)?"Enter an amount.":"") ||
+        (r.issues[key] && (touched.has(key)||known(plan()[key])) ? r.issues[key] : "");
+      const text=$("#error-"+key);
+      text.hidden=!issue;
+      text.textContent=issue;
+      input.setAttribute("aria-invalid",String(Boolean(issue)));
+      input.closest(".inputbox").classList.toggle("invalid",Boolean(issue));
+    }
+  }
+  function update() {
+    const p=plan(),r=H.calculate(p);
+    if (page==="home") renderHero(p,r);
+    if (page==="money") {
+      for (const key of ["ot","gross","takeHome","housing","nonHousing"]) set(key,usd(r[key]));
+      for (const key of Object.keys(H.groups)) set(key,usd(r.byGroup[key]));
+    }
+    if (page==="home"||page==="money") budget(p,r);
+    const tryExample=page==="home"&&blank(p);
+    if (Boolean($("#planActions [data-action='example']"))!==tryExample) $("#planActions").innerHTML=planActions();
+    showErrors(r);
+    if ($("#cashLive")) calculateCash();
+  }
+  function render(scroll=false) {
+    closeMenu();
+    const y=window.scrollY;
+    parseErrors.clear();
+    top();
+    $("#page").innerHTML=({home:overview,money:moneyPage,loan:loanPage,compare:comparison})[page]();
+    update();
+    save();
+    window.scrollTo(0,scroll?0:y);
+  }
+  function go(next,section,fieldKey) {
+    if (next!==page || !section) {
+      page=next;
+      render(true);
+    }
+    if (section) {
+      const target=$("#"+section);
+      if (target) {
+        target.scrollIntoView({block:"start"});
+        const field=fieldKey ? $("#f-"+fieldKey) : target.querySelector("input,select,button");
+        if (field) field.focus({preventScroll:true});
+      }
+    }
+  }
+
+  const modal=$("#modal");
+  let onConfirm, cashDraft;
+  const cashKeys=["closing","credit","assistance","moving","cash"];
+  function dialog(title,body,submit,callback,destructive=false) {
+    closeMenu();
+    onConfirm=callback;
+    modal.innerHTML=`<form id="modalForm" novalidate>
+      <div class="heading"><h2 id="modalTitle">${title}</h2>
+      ${button("cancel","","X","iconbtn",'aria-label="Close"')}</div>
+      ${body}
+      <p class="error" id="modalError" role="alert" hidden></p>
+      <div class="actions end">${submit?button("cancel","Cancel")+`<button type="submit" class="btn ${destructive?"remove":"primary"}">${submit}</button>`:button("cancel","Done",null,"btn primary")}</div>
+      </form>`;
+    modal.showModal();
+    const first=modal.querySelector("input");
+    if (first) { first.focus(); first.select(); }
+  }
+  function dialogError(text) {
+    $("#modalError").textContent=text;
+    $("#modalError").hidden=false;
+  }
+  function setActive(index) {
+    active=index;
+    touched.clear();
+    page="home";
+    render(true);
+  }
+  function insertPlan(p) {
+    if (plans.length>=H.maxPlans) return notice("Export and remove a plan before adding more.");
+    p.name=uniqueName(p.name);
+    plans.push(p);
+    setActive(plans.length-1);
+  }
+  function nameDialog(action) {
+    const p=plan(), renaming=action==="rename", copying=action==="duplicate";
+    const title=renaming?"Rename plan":copying?"Duplicate plan":"New plan";
+    const name=renaming?p.name:uniqueName(copying?p.name.slice(0,56)+" copy":"New home");
+    if (!renaming&&plans.length>=H.maxPlans) return notice("Export and remove a plan before adding more.");
+    dialog(title,`<label for="planName">Plan name</label><input type="text" id="planName" maxlength="64" value="${esc(name)}">
+      ${copying?'<p>Changes to this copy will leave your original plan intact.</p>':
+        renaming?"":`<label class="check"><input type="checkbox" id="copyIncome"> Copy income and expenses from ${esc(p.name)}</label>`}`,
+      renaming?"Save name":"Create plan",()=>{
+        const name=$("#planName").value.trim();
+        if (!name) return dialogError("Enter a plan name.");
+        if (uniqueName(name,renaming?active:-1)!==name) return dialogError("This name is taken. Choose another.");
+        if (renaming) {
+          p.name=name; modal.close(); render();
+        } else {
+          const next=copying?H.deepCopy(p):H.newPlan(name,$("#copyIncome").checked?p:null);
+          next.name=name;
+          modal.close();
+          insertPlan(next);
+        }
+      });
+  }
+  function calculateCash() {
+    const r=H.calculate(cashDraft);
+    $("#cashLive").innerHTML=line("Down payment",usd(r.down))+line("Estimated cash to close",usd(r.atClosing))+
+      line("Total with move-in costs",usd(r.upfront),"total")+line("Savings after purchase",usd(r.savingsLeft),mark(r.savingsLeft))+
+      (r.issues.credit?`<p class="error">${r.issues.credit}</p>`:"");
+  }
+  function cashDialog() {
+    cashDraft=H.deepCopy(plan());
+    dialog("Upfront cash",`<div class="grid">
+      ${field("closing","Closing costs & prepaids",{placeholder:"Before credits"})}
+      ${field("credit","Seller & lender credits")}
+      ${field("assistance","Confirmed assistance")}
+      ${field("moving","Moving & initial repairs")}
+      ${field("cash","Available savings",{placeholder:"Optional",wide:true})}</div>
+      <p class="tip space">Include any agreed property tax credit once. Use the full down payment before deposits, and savings before paying them. Add payments on any assistance loan under debt.</p>
+      <div id="cashLive" class="lines ruled"></div>`,"Save costs",()=>{
+        if (cashKeys.some(k=>parseErrors.has(k))) return dialogError("Check the highlighted amounts.");
+        if (H.calculate(cashDraft).issues.credit) return dialogError("Check the credits before saving.");
+        if (["credit","assistance","moving"].some(k=>cashDraft[k]===null)) return dialogError("Enter 0 for any unused credits, assistance or moving costs.");
+        for (const k of cashKeys) plan()[k]=cashDraft[k];
+        modal.close(); save(); update();
+      });
+    calculateCash();
+  }
+  function paymentDetails() {
+    const p=plan(),r=H.calculate(p);
+    dialog("Monthly housing costs",`<div class="lines">
+      ${line("Principal & interest",usd(r.pi))}
+      ${line("Property tax",usd(r.tax.monthly))}
+      ${line("Homeowners insurance",usd(r.insurance))}
+      ${line("PITI subtotal",usd(r.piti),"total")}
+      ${line("Mortgage insurance",usd(r.pmi))}
+      ${line("HOA dues",usd(p.hoa))}
+      ${line("Maintenance reserve",usd(p.maintenance))}
+      ${line("Extra principal",usd(r.extra))}
+      ${line("Total monthly housing",usd(r.housing),"total")}
+      </div><p class="space tip">PITI includes principal, interest, property tax and homeowners insurance. This budget adds the other monthly costs shown above.</p>`);
+  }
+  function targetDialog() {
+    const p=plan();
+    const down=p.downUnit==="pct"?pct(p.down):usd(p.down);
+    dialog("Find a purchase price",`<p class="tip">Choose the amount you want left each month after housing and other expenses. This estimate keeps your ${down} down payment, loan terms and all other monthly costs fixed.</p>
+      <div class="space">${field("target","Target left each month",{placeholder:"Enter your goal"})}</div>
+      <div id="targetLive" aria-live="polite"></div>
+      <p class="space tip">This estimate uses your monthly budget alone. Check upfront cash separately and update property tax, insurance, PMI and fees for each home.</p>`,
+      "Save as new plan",()=>{
+        const input=$("#f-target");
+        const result=H.targetPrice(p,H.parseInput(input.value,"target",p).value);
+        if (!result?.price) return dialogError("Enter a target that leaves room for loan payments.");
+        if (plans.length>=H.maxPlans) return dialogError("Export and remove a plan before adding more.");
+        const next=H.deepCopy(p);
+        next.price=result.price;
+        next.name="Target at "+simple(result.price);
+        modal.close();insertPlan(next);
+      });
+    modal.querySelector("button[type=submit]").disabled=true;
+  }
+  function updateTarget(input) {
+    const parsed=H.parseInput(input.value,"target",plan());
+    const result=H.targetPrice(plan(),parsed.value);
+    const r=result?.result;
+    const error=parsed.error||result?.reason;
+    input.closest(".inputbox").classList.toggle("invalid",!!error);
+    input.setAttribute("aria-invalid",String(!!error));
+    $("#modalError").hidden=!error;
+    if (error) dialogError(error);
+    modal.querySelector("button[type=submit]").disabled=!r;
+    $("#targetLive").innerHTML=r?`<div class="balance">
+      ${line("Purchase price",simple(result.price))}
+      </div><div class="lines space">
+      ${line("Monthly housing",usd(r.housing))}
+      ${line("Left each month",usd(r.left))}
+      ${line("Down payment",usd(r.down))}
+      ${line("Cash needed upfront",usd(r.upfront))}
+      ${known(r.savingsLeft)?line(r.savingsLeft<0?"Cash shortfall":"Savings left",usd(Math.abs(r.savingsLeft)),mark(r.savingsLeft)):
+        `<p class="tip">${r.issues.credit||"Add closing costs and available savings to check the cash required."}</p>`}
+      </div>`:"";
+  }
+  function help() {
+    dialog("How Hearth works",`<div class="help">
+      <h3>Your files</h3>
+      <p>Plans save in this browser when storage is available. Moving the HTML file, using private browsing or clearing browser data may hide or erase them. Use File → Export backup to save all plans or move them to another device. Backup files contain unencrypted financial data.</p>
+      <h3>Fixed-rate loan</h3>
+      <p>Hearth subtracts your down payment, then amortizes the loan using the annual interest rate divided by 12. A zero-rate loan divides evenly over its term. Monthly interest uses the opening balance. The last payment clears any rounding difference.</p>
+      <p>Monthly housing includes principal and interest, property tax, homeowners insurance, mortgage insurance, HOA dues, maintenance and extra principal. Enter insurance premiums separately. Extra principal shortens the loan schedule. Other costs stay at the amounts you enter.</p>
+      <h3>Illinois property taxes</h3>
+      <p>Use the parcel’s annual bill or multiply its taxable EAV by the aggregate local rate. Taxable EAV is equalized assessed value minus eligible exemptions, down to zero. A county name identifies your plan. Rates vary by taxing district.</p>
+      <p>Enter the current full-year bill or verify your expected assessment and exemptions with the county. Monthly estimates set aside one twelfth of annual costs.</p>
+      <h3>Monthly and upfront budgets</h3>
+      <p>Find a price for my budget calculates the highest whole-dollar price that meets your monthly target under the current assumptions. Percentage down payments scale with the price. Check local costs and available cash before relying on a price estimate.</p>
+      <p>Income uses actual take-home pay or gross monthly pay less your deductions. Enter 0 to confirm none. Unanswered items show a dash. Upfront cash adds moving costs to the down payment and closing costs after credits. Figures are planning estimates.</p>
+      <div class="resources">
+      ${outside(refs.rate,"Illinois property tax rates")}
+      ${outside(refs.eav,"Illinois tax calculation, page 42")}
+      ${outside(refs.loan,"Illinois mortgage calculator")}
+      ${outside(refs.cfpb,"CFPB Loan Estimate guide")}
+      </div></div>`);
+  }
+  function download(filename,data,type) {
+    const a=document.createElement("a");
+    const url=URL.createObjectURL(new Blob([data],{type}));
+    a.href=url; a.download=filename;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }
+  function scheduleCSV() {
+    const ledger=H.schedule(plan());
+    if (!ledger) return;
+    const rows=ledger.rows.map(r=>[r.period,...[r.payment,r.principal,r.interest,r.balance].map(n=>n.toFixed(2))].join(","));
+    download("Hearth-loan.csv",["Month,Payment,Principal,Interest,Balance",...rows].join("\r\n"),"text/csv;charset=utf-8");
+  }
+  $("#openBackup").addEventListener("change",async e=>{
+    const file=e.target.files[0];
+    if (!file) return;
+    e.target.value="";
+    try {
+      if (file.size>5000000) throw Error("Select a Hearth backup smaller than 5 MB.");
+      pendingImport=H.readBackup(await file.text());
+      const n=pendingImport.plans.length;
+      if (plans.length+n>H.maxPlans) throw Error("There is room for "+(H.maxPlans-plans.length)+" more plans. Export and remove unused plans first.");
+      dialog("Import plans",`<p>Add ${n} plan${n===1?"":"s"} from this backup? Existing plans stay unchanged. Matching names get a number.</p>
+        <ul>${pendingImport.plans.map(p=>`<li>${esc(p.name)}</li>`).join("")}</ul>`,"Import",()=>{
+          const next=plans.length+pendingImport.active;
+          for (const p of pendingImport.plans) { p.name=uniqueName(p.name); plans.push(p); }
+          modal.close(); setActive(next); notice("Backup imported.");
+        });
+    } catch (err) { dialog("Could not import",`<p>${esc(err.message)}</p>`); }
+  });
+  function paper() {
+    const p=plan(), r=H.calculate(p), s=H.schedule(p,r);
+    const printBlock=(label,rows)=>`<section><h2>${label}</h2>${rows.map(([name,amt])=>line(name,typeof amt==="string"?amt:usd(amt))).join("")}</section>`;
+    $("#paper").innerHTML=`<h1>${esc(p.name)}</h1><p>Hearth &nbsp; / &nbsp; ${locationName(p)} &nbsp; / &nbsp; ${new Date().toLocaleDateString("en-US")}</p>
+      ${summary([["Monthly housing",usd(r.housing)],["Monthly spending",usd(r.spent)],["Left per month",usd(r.left)],["Upfront cash",usd(r.upfront)]])}
+      <div class="papergrid"><div>
+      ${printBlock("Home & loan",[["Purchase price",p.price],["Down payment",r.down],["Loan amount",r.loan],["Rate",r.loan===0?"—":pct(p.rate)],["Payoff",time(s?.rows.length)],["Total interest",s?.interest]])}
+      ${printBlock("Monthly housing",[["Principal & interest",r.pi],["Illinois property tax",r.tax.monthly],["Home insurance",r.insurance],["Mortgage insurance",r.pmi],["HOA dues",p.hoa],["Maintenance",p.maintenance],["Extra principal",r.extra]])}
+      ${p.taxMode==="eav"?printBlock("Illinois assessment",[["EAV",p.eav],["Exemptions",p.exemptions],["Local rate",pct(p.localRate)],["Annual tax",r.tax.annual]]):""}
+      ${printBlock("Upfront cash",[["Down payment",r.down],["Closing costs",p.closing],["Credits and assistance",r.credits],["Cash to close",r.atClosing],["Moving and repairs",p.moving],["Available savings",p.cash],["Savings left",r.savingsLeft]])}
+      </div><div>
+      ${printBlock("Monthly income",p.incomeMode==="salary"?[["Gross pay",r.gross],["Deductions",p.deductions],["Other net income",p.other],["Take-home pay",r.takeHome]]:[["Net pay",p.net],["Other net income",p.other],["Take-home pay",r.takeHome]])}
+      ${Object.entries(H.groups).map(([key,label])=>printBlock(label,p.expenses.filter(x=>x.enabled&&x.group===key).map(x=>[esc(x.name||"Unnamed expense"),x.amount]).concat([["Subtotal",r.byGroup[key]]]))).join("")}
+      ${printBlock("Monthly budget",[["Take-home pay",r.takeHome],["Housing",r.housing],["Other expenses",r.nonHousing],["Left each month",r.left]])}
+      </div></div><p>Estimates in USD. A dash indicates an unknown or inapplicable amount.</p>`;
+  }
+  window.addEventListener("beforeprint",paper);
+
+  function toggleMode(key,value) {
+    const p=plan();
+    if (key==="period") {
+      period=value;
+      render();
+      $("#schedule").scrollIntoView({block:"start"});
+      return;
+    }
+    if (p[key]===value) return;
+    if (key==="downUnit" && p.down) {
+      const r=H.calculate(p);
+      if (!known(r.share)) return notice("Enter a valid price and down payment first.");
+      p.down=value==="pct"?Number(r.share.toFixed(8)):r.down;
+    }
+    p[key]=value;
+    render();
+    const selected=$(`[data-toggle="${key}"][data-value="${value}"]`);
+    if (selected) selected.focus({preventScroll:true});
+  }
+  function act(action,el) {
+    const p=plan();
+    const i=Number(el.dataset.index);
+    switch (action) {
+      case "cancel": modal.close(); break;
+      case "home": case "money": case "loan": go(action);break;
+      case "financing": {
+        const r=H.calculate(p);
+        go("home","financing",["price","down","rate","years"].find(k=>r.issues[k])||"price");break;
+      }
+      case "taxes": go("home","taxes",p.insurance===null?"insurance":p.taxMode==="bill"?"tax":"eav");break;
+      case "extras": go("home","extras","pmi");break;
+      case "extra": go("home","extras","extra");break;
+      case "income": go("money","income",p.incomeMode==="net"?"net":p.salary===null?"salary":"deductions");break;
+      case "expenses": go("money","expenses");break;
+      case "new": case "duplicate": case "rename": nameDialog(action);break;
+      case "delete": {
+        const only=plans.length===1;
+        dialog(only?"Clear plan?":"Delete plan?",`<p>This removes all entries in <b>${esc(p.name)}</b>. You can recover them only from a backup.</p>`,
+          only?"Clear plan":"Delete plan",()=>{
+            plans.splice(active,1);
+            if (!plans.length) plans.push(H.newPlan("My home budget"));
+            modal.close(); setActive(Math.max(0,active-1));
+          },true);
+        break;
+      }
+      case "open":setActive(i);break;
+      case "example":
+        if (plans.length>=H.maxPlans) return notice("Export and remove a plan before adding more.");
+        insertPlan(example());notice("Fictional example added as a separate plan.");break;
+      case "add":{
+        if (p.expenses.length>=H.maxRows) return notice("This plan already has 200 expense rows.");
+        const {group,suggestion=""}=el.dataset;
+        const index=p.expenses.length;
+        p.expenses.push({group,name:suggestion,amount:null,enabled:true});
+        p.noExpenses=false;
+        render();
+        const input=suggestion?$("#f-row"+index):$(`[data-name="${index}"]`);
+        input.focus(); input.scrollIntoView({block:"nearest"});break;
+      }
+      case "remove":{
+        const item=p.expenses[i];
+        const remove=()=>{
+          p.expenses.splice(i,1);
+          for (const k of touched) if (k.startsWith("row")) touched.delete(k);
+          render();
+        };
+        if (!item.amount) remove();
+        else dialog("Remove expense?",`<p>Remove ${esc(item.name||"this expense")} (${usd(item.amount)} per month)?</p>`,"Remove",()=>{modal.close();remove();},true);
+        break;
+      }
+      case "backup":download("Hearth-"+new Date().toLocaleDateString("sv-SE")+".hearth.json",H.backup(plans,active),"application/json");break;
+      case "import":$("#openBackup").click();break;
+      case "csv":scheduleCSV();break;
+      case "cash":cashDialog();break;
+      case "target":targetDialog();break;
+      case "details":paymentDetails();break;
+      case "print":paper();window.print();break;
+      case "help":help();break;
+    }
+  }
+  document.addEventListener("click",e=>{
+    const el=e.target.closest("button");
+    if (el?.dataset.menu) {
+      const id=el.dataset.menu, opening=openMenu!==id;
+      closeMenu();
+      if (opening) {openMenu=id;$("#"+id).hidden=false;el.setAttribute("aria-expanded","true");}
+      return;
+    }
+    closeMenu();
+    if (!el) return;
+    const {action,page:next,toggle,value}=el.dataset;
+    if (next) go(next);
+    else if (toggle) toggleMode(toggle,value);
+    else if (action) act(action,el);
+  });
+  modal.addEventListener("submit",e=>{
+    e.preventDefault();
+    if (onConfirm) onConfirm();
+  });
+  modal.addEventListener("close",()=>{
+    for (const k of cashKeys) parseErrors.delete(k);
+    cashDraft=null;
+    modal.innerHTML="";
+  });
+  document.addEventListener("keydown",e=>{
+    if (e.key==="Escape"&&openMenu) closeMenu(true);
+    if (e.key==="Enter"&&e.target.matches("input")&&!modal.open) e.target.blur();
+  });
+  document.addEventListener("focusin",e=>{
+    if (openMenu&&!e.target.closest(".pop")) closeMenu();
+    if (e.target.matches("input[data-key]")&&!parseErrors.has(e.target.dataset.key)) {
+      e.target.value=e.target.value.replace(/,/g,"");
+      e.target.select();
+    }
+  });
+  document.addEventListener("input",e=>{
+    const input=e.target;
+    const {key,name}=input.dataset;
+    const p=plan();
+    if (name!==undefined) {
+      p.expenses[Number(name)].name=input.value; save(); return;
+    }
+    if (!key) return;
+    if (key==="target") return updateTarget(input);
+    const row=key.startsWith("row");
+    const isCash=cashKeys.includes(key);
+    const target=isCash?cashDraft:p;
+    const parsed=H.parseInput(input.value,key,p);
+    touched.add(key);
+    if (parsed.error) parseErrors.set(key,parsed.error); else parseErrors.delete(key);
+    if (row) target.expenses[Number(key.slice(3))].amount=parsed.value??null;
+    else target[key]=parsed.value??null;
+    if (!isCash) save();
+    update();
+  });
+  document.addEventListener("focusout",e=>{
+    const input=e.target,key=input.dataset.key;
+    if (!key || parseErrors.has(key)) return;
+    if (key==="target") {
+      const parsed=H.parseInput(input.value,key,plan());
+      if (known(parsed.value)) input.value=num(parsed.value);
+      return;
+    }
+    const p=plan(),source=cashKeys.includes(key)?cashDraft:p;
+    if (!source) return;
+    const n=key.startsWith("row")?p.expenses[Number(key.slice(3))]?.amount:source[key];
+    input.value=num(n,H.limits(key,p)[1]);
+  });
+  document.addEventListener("change",e=>{
+    const el=e.target,p=plan();
+    if (el.id==="county") {
+      p.county=el.value; save(); update();
+    } else if (el.id==="noExpenses") {
+      p.noExpenses=el.checked; save(); update();
+    } else if (el.dataset.include!==undefined) {
+      p.expenses[Number(el.dataset.include)].enabled=el.checked;
+      p.noExpenses=false;
+      render();
+    }
+  });
+  load();
+  render(true);
+})();</script>
+<!--
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+</body>
+</html>
