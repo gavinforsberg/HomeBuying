@@ -1,0 +1,117 @@
+{
+  "format": "hearth-il",
+  "version": 1,
+  "plans": [
+    {
+      "name": "My home budget",
+      "county": "DuPage",
+      "price": 350000,
+      "down": 20,
+      "downUnit": "pct",
+      "rate": 6,
+      "years": 30,
+      "taxMode": "eav",
+      "tax": null,
+      "eav": 110000,
+      "exemptions": 6000,
+      "localRate": 7.25,
+      "insurance": 1920,
+      "hoa": 0,
+      "pmi": 0,
+      "maintenance": 0,
+      "extra": 0,
+      "closing": 4200,
+      "credit": 1250,
+      "assistance": 0,
+      "moving": 0,
+      "cash": 80000,
+      "incomeMode": "salary",
+      "salary": 96000,
+      "otMode": "fixed",
+      "overtime": 0,
+      "hourly": null,
+      "hours": null,
+      "multiplier": 1.5,
+      "deductions": 2200,
+      "net": null,
+      "other": 0,
+      "noExpenses": false,
+      "expenses": [
+        {
+          "name": "Electricity",
+          "amount": 110,
+          "group": "utilities",
+          "enabled": true
+        },
+        {
+          "name": "Groceries",
+          "amount": 450,
+          "group": "living",
+          "enabled": true
+        },
+        {
+          "name": "Vehicle loan",
+          "amount": 380,
+          "group": "debt",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "name": "15 year test",
+      "county": "DuPage",
+      "price": 350000,
+      "down": 20,
+      "downUnit": "pct",
+      "rate": 6,
+      "years": 15,
+      "taxMode": "eav",
+      "tax": null,
+      "eav": 110000,
+      "exemptions": 6000,
+      "localRate": 7.25,
+      "insurance": 1920,
+      "hoa": 0,
+      "pmi": 0,
+      "maintenance": 0,
+      "extra": 75,
+      "closing": 4200,
+      "credit": 1250,
+      "assistance": 0,
+      "moving": 0,
+      "cash": 80000,
+      "incomeMode": "salary",
+      "salary": 96000,
+      "otMode": "fixed",
+      "overtime": 0,
+      "hourly": null,
+      "hours": null,
+      "multiplier": 1.5,
+      "deductions": 2200,
+      "net": null,
+      "other": 0,
+      "noExpenses": false,
+      "expenses": [
+        {
+          "name": "Electricity",
+          "amount": 110,
+          "group": "utilities",
+          "enabled": true
+        },
+        {
+          "name": "Groceries",
+          "amount": 450,
+          "group": "living",
+          "enabled": true
+        },
+        {
+          "name": "Vehicle loan",
+          "amount": 380,
+          "group": "debt",
+          "enabled": true
+        }
+      ]
+    }
+  ],
+  "active": 1
+}

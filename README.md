@@ -1,10 +1,14 @@
 # Hearth
 
-Hearth is an offline Illinois home-buying budget. It compares home purchases, estimates cash needed upfront, and shows what remains each month after housing and other expenses.
+Hearth is a standalone Illinois home-buying budget for macOS and Windows 11. It compares home purchases, estimates cash needed upfront, and shows what remains each month after housing and other expenses. Tauri embeds the interface in its own window. SQLite stores plans on this computer.
 
 ## Open the app
 
-Open **Hearth.html** in a current browser with JavaScript enabled. On macOS use Safari, Firefox, or Chrome. On Windows 11 use Edge, Firefox, or Chrome. If you received a ZIP, extract it first. Only the HTML file is required to run the app.
+- **Mac** — If you received a ZIP, extract it first. Copy `Hearth.app` to Applications and open it. The universal app targets macOS 12.3 or later on Apple silicon and Intel.
+- **Windows 11 x64** — Run `Hearth-Windows-x64-Setup.exe` and launch **Hearth** from Start. The installer works offline and assumes the Microsoft Edge WebView2 Runtime is installed. It installs for your Windows account.
+- These local builds have no distribution certificate. The Mac app is ad-hoc signed and has not been notarized. Windows may show an unknown-publisher warning. No account, server, Excel installation, or browser tab is needed.
+
+**Moving from the original browser version** — Open the original `Hearth.html` at the same location in the same browser. Select **File → Export backup**. Open the desktop app and select **File → Import plans**, choose the JSON file, and confirm. Check your plans before removing the browser copy. The desktop app does not read your browser profile or the original workbook.
 
 The first plan starts with blank financial inputs. The 30-year term, overtime multiplier, and zero amounts for optional costs are editable. **Try example** creates a separate fictional plan. To switch, rename, duplicate, or remove a plan, open the menu beside its name.
 
@@ -36,25 +40,61 @@ See the Illinois Department of Revenue’s [property tax overview](https://tax.i
 - A dash indicates an unknown or inapplicable amount. Missing take-home pay or missing deductions in salary mode keeps the remaining balance unknown. Enter zero when an amount is actually zero.
 - The price tool searches for the highest whole-dollar purchase price that meets the monthly target. A dollar down payment stays fixed, while a percentage down payment scales with the price. Taxes, insurance, fees, and all other monthly costs stay fixed. Check the separate cash result and update local figures for the specific property. The result is a budgeting estimate. For lender terms and closing costs, compare your [Loan Estimate](https://www.consumerfinance.gov/owning-a-home/loan-estimate/).
 
-## Save and transfer
+## Local storage and recovery
 
-Plans are stored in the current browser when local storage is available. Moving or renaming the file, switching browsers or devices, private browsing, or clearing browser data may make them unavailable. **Session only** means browser saving is unavailable.
+**Saved locally** means the latest valid edits were saved to SQLite. The desktop app saves as you edit. Use the confirmation button to apply changes inside dialogs. Closing the app waits for outstanding saves. If a save fails, use **Retry save** or export a backup before quitting. If another open copy has already saved a newer revision, export your edits, reopen Hearth, and import them as separate plans.
 
-Use **File → Export backup** regularly and before moving the app. Transfer the HTML and the backup together and use **File → Import plans** on the other device. Imports add plans and number duplicate names. Backups, printouts, and CSV downloads are unencrypted. Store them privately. The app has no backend, telemetry, or automatic external requests. Resource links open only when selected.
+Choose **File → Show data folder** to open the folder with `hearth.sqlite3` and `Backups`.
+
+- macOS uses `~/Library/Application Support/com.hearthbudget.illinois/`.
+- Windows uses `%LOCALAPPDATA%\com.hearthbudget.illinois\`.
+- Hearth keeps up to seven daily JSON snapshots. It creates a copy on the first save of the day and refreshes it on normal exit. Use **File → Import recovery copy** to choose one. Older snapshots may contain previously deleted plans.
+- Use **File → Export backup** for a separate copy of all plans, especially before changing computers. Import it with **File → Import plans**. Only an untouched initial blank plan is replaced. Other plans are preserved, with numbers added to duplicate names. The loan CSV is for analysis and cannot restore plans.
+- Data stays on each computer. Hearth has no cloud sync, telemetry, update service, or app server. Selecting a public reference opens it in the system browser without passing budget inputs. SQLite, backups, CSVs, and printouts are unencrypted. Keep private copies in a protected location. The packaged Windows uninstaller leaves your budget folder intact.
 
 ## Development
 
-The release is self-contained. Node.js is only required to rebuild or run tests. There are no npm dependencies.
+Install Node.js 18 or newer, npm, stable Rust, and the [Tauri platform prerequisites](https://v2.tauri.app/start/prerequisites/). Use Xcode command line tools on Mac. On Windows, use the MSVC Rust target, Visual Studio C++ build tools, and WebView2. The packages include the SQLite engine and all UI assets. End users need no developer tools.
 
 ```sh
-node scripts/build.js
+npm ci
 npm test
+npm run test:native
+npm run desktop:dev
 ```
 
-- `src/model.js` contains the calculations, input checks, county list, and versioned backup reader.
-- `src/app.js` contains the interface, local storage, comparisons, print summary, and exports.
-- `src/index.html`, `src/styles.css`, and the two SVG files supply the layout and artwork.
-- `tests/model.test.js` checks arithmetic and input handling. `tests/startup.test.js` exercises the built scripts with an in-memory document fixture. The build check confirms that Hearth.html matches source.
-- For browser testing, open the release, create a fictional plan, duplicate it, change one price, compare the two plans, reload, and test a backup import. Also check a cash purchase and a missing deduction.
+`npm run build` prepares the desktop interface in `dist/`. The test and development scripts include this step. `npm run desktop:dev` launches the embedded interface through Cargo without running a web server. Stop and restart that command after editing the source. Development runs share the installed app's data directory. Use temporary test data or export a backup before manual testing. The automated Rust tests use isolated temporary directories.
 
-Keep personal backups out of Git. The included [Lucide icon license](LUCIDE-LICENSE.txt) also appears in the standalone release.
+### Package on the target OS
+
+- For a [universal macOS build](https://v2.tauri.app/distribute/macos-application-bundle/), run `rustup target add aarch64-apple-darwin x86_64-apple-darwin` followed by `npm run desktop:mac`.
+- For a [Windows installer](https://v2.tauri.app/distribute/windows-installer/), run `npm run desktop:windows` on Windows 11 x64.
+- See the `bundle` directory in the selected target's release folder under `src-tauri/target`. Code signing and notarization for public distribution require separate credentials.
+
+### Local packaging without a file watcher
+
+The following works from the repository root on a Mac with the Rust targets above. To cross-compile the Windows installer on the Mac, install cargo-xwin, LLVM and NSIS, and add the `x86_64-pc-windows-msvc` target. Build tools may need to fetch dependencies. The app and the installer run offline.
+
+```sh
+npm run build
+export CARGO_TARGET_DIR="$PWD/src-tauri/target"
+cargo build --manifest-path src-tauri/Cargo.toml --release --locked --target x86_64-apple-darwin
+cargo build --manifest-path src-tauri/Cargo.toml --release --locked --target aarch64-apple-darwin
+release="$CARGO_TARGET_DIR/desktop"
+sh scripts/package-macos.sh "$CARGO_TARGET_DIR/x86_64-apple-darwin/release/hearth" \
+  "$CARGO_TARGET_DIR/aarch64-apple-darwin/release/hearth" "$release"
+
+cargo xwin build --manifest-path src-tauri/Cargo.toml --release --locked --target x86_64-pc-windows-msvc
+makensis "-DHEARTH_EXE=$CARGO_TARGET_DIR/x86_64-pc-windows-msvc/release/hearth.exe" \
+  "-DOUT_FILE=$release/Hearth-Windows-x64-Setup.exe" \
+  "-DVERSION=$(node -p 'require("./package.json").version')" scripts/windows-installer.nsi
+```
+
+### Source files
+
+- `src/model.js` handles calculations, validation, the Illinois county list and the versioned backup format. `src/app.js` implements the shared interface. `src/desktop.js` coordinates native commands and pending saves.
+- `src-tauri/src/main.rs` handles the Tauri window, close requests, native dialogs and allowed public references. `src-tauri/src/store.rs` and `src-tauri/src/schema.sql` implement transactions, version checks and recovery copies. Expense amounts use integer cents. Blank amounts remain distinct from zero.
+- `tests/` covers budgeting math, the browser release and the packaged interface's save queue. `src-tauri/src/store_tests.rs` covers reopening databases, conflicts, rollback, recovery and backup retention.
+- `npm run build:browser` rebuilds the optional `Hearth.html` from the shared sources. It retains the earlier browser storage format so existing users can export their budgets.
+
+Keep personal backups out of Git. The [Lucide icon license](LUCIDE-LICENSE.txt) is included in the releases.

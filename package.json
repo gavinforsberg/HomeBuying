@@ -1,11 +1,23 @@
 {
   "name": "hearth-home-budget",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "An offline home purchase and household budget planner",
+  "description": "Local Illinois home budget for macOS and Windows 11, built with Tauri and SQLite",
   "scripts": {
-    "build": "node scripts/build.js",
-    "test": "node tests/model.test.js && node scripts/build.js --check && node tests/startup.test.js"
+    "build": "node scripts/build-desktop.js",
+    "build:browser": "node scripts/build.js",
+    "tauri": "tauri",
+    "desktop:dev": "node scripts/build-desktop.js && cargo run --manifest-path src-tauri/Cargo.toml --locked",
+    "desktop:build": "tauri build",
+    "desktop:mac": "tauri build --target universal-apple-darwin --bundles app,dmg",
+    "desktop:windows": "tauri build --bundles nsis",
+    "test": "node tests/model.test.js && node scripts/build.js --check && node tests/startup.test.js && node scripts/build-desktop.js && node tests/desktop.test.js",
+    "test:native": "node scripts/build-desktop.js && cargo test --manifest-path src-tauri/Cargo.toml --release --locked"
   },
-  "engines": { "node": ">=14" }
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1"
+  }
 }

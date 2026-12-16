@@ -2,6 +2,9 @@
 (() => {
   "use strict";
   const H = Hearth;
+  const desktop = window.HearthDesktop;
+  const nativeMode = document.documentElement?.dataset.runtime === "desktop";
+  let desktopStore, quitting = false;
   const $ = sel => document.querySelector(sel);
   const $$ = sel => Array.from(document.querySelectorAll(sel));
   const esc = value => String(value).replace(/[&<>"']/g, c => ({
@@ -26,7 +29,10 @@
   const button = (action,label,ico,cls="btn",attrs="") =>
     `<button type="button" class="${cls}" data-action="${action}" ${attrs}>${ico?icon(ico,cls==="link"?16:17):""}${label}</button>`;
   const link = (action,label) => button(action,label+icon("ArrowRight",15),null,"link");
-  const outside = (url,label) => `<a target="_blank" rel="noopener noreferrer" href="${url}">${label}${icon("ArrowUpRight",14)}</a>`;
+  const outside = (url,label) => nativeMode
+    ? button("resource",esc(label)+icon("ArrowUpRight",14),null,"link outside",
+        `data-resource="${Object.keys(refs).find(key=>refs[key]===url)}"`)
+    : `<a target="_blank" rel="noopener noreferrer" href="${url}">${label}${icon("ArrowUpRight",14)}</a>`;
   const idor = "https://tax.illinois.gov/";
   const refs = {
     county:idor+"individuals/illinoiscounties.html",
@@ -70,6 +76,14 @@
   }
   function save() {
     if (!canSave) return;
+    if (nativeMode) {
+      const document = H.backup(plans,active);
+      if (document!==savedText) {
+        savedText=document;
+        desktopStore.write(document);
+      }
+      return;
+    }
     try {
       if (localStorage.getItem(storageKey)!==savedText)
         return storageOff("Another tab changed this budget. Reopen after exporting your edits.");
@@ -78,6 +92,57 @@
       $("#saveStatus").innerHTML=icon("CircleCheck",16)+"Saved locally";
     } catch { storageOff("Your browser could not save these changes."); }
   }
+  function saveStatus(state,message) {
+    const warning=$("#warning");
+    const pending=state==="saving";
+    const failed=state==="error";
+    $("#saveStatus").innerHTML = icon(failed?"CircleAlert":pending?"Save":"CircleCheck",16)+
+      (failed?"Unsaved":pending?"Saving…":"Saved locally");
+    warning.hidden=!(failed||state==="backup");
+    if (failed) {
+      warning.innerHTML=esc(message)+" Export a backup before closing. "+
+        button("retry","Retry save",null,"link");
+    } else if (state==="backup") {
+      warning.textContent="Saved to SQLite. The automatic copy failed. Use File → Export backup to keep a separate copy.";
+    }
+  }
+
+  async function quitDesktop() {
+    if (quitting) return;
+    quitting=true;
+    document.body.inert=true;
+    try {
+      const saved=canSave && await desktopStore.flush();
+      await desktop.invoke("finish_quit",{saved});
+    } catch {
+      notice("Hearth could not close. Check your backup and try again.");
+    } finally {
+      document.body.inert=false;
+      quitting=false;
+    }
+  }
+  async function startDesktop() {
+    canSave=false;
+    if (!desktop) {
+      storageOff("The desktop connection is unavailable. Reopen the installed app.");
+      return;
+    }
+    desktopStore=desktop.createStore(saveStatus);
+    try {
+      const document=await desktopStore.load();
+      if (document!==null) ({plans,active}=H.readBackup(document));
+      // Opening the app must never rewrite a previously saved budget.
+      savedText=H.backup(plans,active);
+      saveStatus("saved");
+      canSave=true;
+    } catch (error) {
+      storageOff(String(error)+" Existing data will be left alone.");
+    }
+    render(true);
+    try { await desktop.onQuit(quitDesktop); }
+    catch { notice("Wait for Saved locally before closing."); }
+  }
+
   function example() {
     const p = Object.assign(H.newPlan("Example home"), {
       price:320000,down:20,downUnit:"pct",rate:6.25,years:25,tax:6240,insurance:1680,
@@ -109,7 +174,9 @@
       `<button type="button" data-page="${key}" ${key===page?'aria-current="page"':""}>${icon(ico,17)}${name}</button>`).join("");
     $("#fileToggle").innerHTML=icon("FolderOpen",17)+"File"+icon("ChevronDown",15);
     $("#files").innerHTML = button("backup","Export backup","Download","item")+
-      button("import","Import plans","Upload","item")+button("print","Print summary","Printer","item")+
+      button("import","Import plans","Upload","item")+
+      (nativeMode?button("auto","Import recovery copy","ListRestart","item")+button("folder","Show data folder","FolderOpen","item"):"")+
+      button("print","Print summary","Printer","item")+
       "<hr>"+button("example","Try example","FlaskConical","item")+button("help","How it works","CircleHelp","item");
     $("#toolbar").innerHTML = `<div class="pop chooser">
       <h1><button type="button" data-menu="switcher" aria-label="Switch or manage plans, current plan ${esc(p.name)}" aria-controls="switcher" aria-expanded="false">
@@ -622,7 +689,9 @@
   function help() {
     dialog("How Hearth works",`<div class="help">
       <h3>Your files</h3>
-      <p>Plans save in this browser when storage is available. Moving the HTML file, using private browsing or clearing browser data may hide or erase them. Use File → Export backup to save all plans or move them to another device. Backup files contain unencrypted financial data.</p>
+      ${nativeMode?
+        "<p>Hearth saves each plan to SQLite on this computer. File → Show data folder opens its location. The Backups folder keeps up to seven daily recovery copies, refreshed on a normal quit. File → Import recovery copy adds the saved plans without replacing your current ones.</p><p>To move plans between computers or from the browser version, use File → Export backup on the original device and File → Import plans here. The database and JSON backups are unencrypted. Only reference links open a browser.</p>":
+        "<p>Plans save in this browser when storage is available. Moving the HTML file, using private browsing or clearing browser data may hide or erase them. Use File → Export backup to save all plans or move them to another device. Backup files contain unencrypted financial data.</p>"}
       <h3>Fixed-rate loan</h3>
       <p>Hearth subtracts your down payment, then amortizes the loan using the annual interest rate divided by 12. A zero-rate loan divides evenly over its term. Monthly interest uses the opening balance. The last payment clears any rounding difference.</p>
       <p>Monthly housing includes principal and interest, property tax, homeowners insurance, mortgage insurance, HOA dues, maintenance and extra principal. Enter insurance premiums separately. Extra principal shortens the loan schedule. Other costs stay at the amounts you enter.</p>
@@ -639,7 +708,16 @@
       ${outside(refs.cfpb,"CFPB Loan Estimate guide")}
       </div></div>`);
   }
-  function download(filename,data,type) {
+  async function nativeCommand(command,args) {
+    try { return await desktop.invoke(command,args); }
+    catch (error) { notice(String(error)); }
+  }
+  async function download(filename,data,type) {
+    if (nativeMode) {
+      const kind=type==="application/json"?"backup":"schedule";
+      if (await nativeCommand("export_file",{filename,data,kind})) notice("File saved.");
+      return;
+    }
     const a=document.createElement("a");
     const url=URL.createObjectURL(new Blob([data],{type}));
     a.href=url; a.download=filename;
@@ -656,19 +734,31 @@
     const file=e.target.files[0];
     if (!file) return;
     e.target.value="";
+    if (file.size>5000000) return notice("Choose a backup smaller than 5 MB.");
+    try { reviewImport(await file.text()); }
+    catch { notice("Could not read that backup."); }
+  });
+  async function chooseImport(automatic=false) {
+    if (!nativeMode) return $("#openBackup").click();
+    const text=await nativeCommand("import_backup",{automatic});
+    if (typeof text==="string") reviewImport(text);
+  }
+  function reviewImport(text) {
     try {
-      if (file.size>5000000) throw Error("Select a Hearth backup smaller than 5 MB.");
-      pendingImport=H.readBackup(await file.text());
+      pendingImport=H.readBackup(text);
       const n=pendingImport.plans.length;
-      if (plans.length+n>H.maxPlans) throw Error("There is room for "+(H.maxPlans-plans.length)+" more plans. Export and remove unused plans first.");
+      const emptyStart=nativeMode&&plans.length===1&&
+        JSON.stringify(plans[0])===JSON.stringify(H.newPlan("My home budget"));
+      if (!emptyStart && plans.length+n>H.maxPlans) throw Error("There is room for "+(H.maxPlans-plans.length)+" more plans. Export and remove unused plans first.");
       dialog("Import plans",`<p>Add ${n} plan${n===1?"":"s"} from this backup? Existing plans stay unchanged. Matching names get a number.</p>
         <ul>${pendingImport.plans.map(p=>`<li>${esc(p.name)}</li>`).join("")}</ul>`,"Import",()=>{
+          if (emptyStart) plans=[];
           const next=plans.length+pendingImport.active;
           for (const p of pendingImport.plans) { p.name=uniqueName(p.name); plans.push(p); }
           modal.close(); setActive(next); notice("Backup imported.");
         });
     } catch (err) { dialog("Could not import",`<p>${esc(err.message)}</p>`); }
-  });
+  }
   function paper() {
     const p=plan(), r=H.calculate(p), s=H.schedule(p,r);
     const printBlock=(label,rows)=>`<section><h2>${label}</h2>${rows.map(([name,amt])=>line(name,typeof amt==="string"?amt:usd(amt))).join("")}</section>`;
@@ -758,12 +848,20 @@
         break;
       }
       case "backup":download("Hearth-"+new Date().toLocaleDateString("sv-SE")+".hearth.json",H.backup(plans,active),"application/json");break;
-      case "import":$("#openBackup").click();break;
+      case "import":chooseImport();break;
+      case "auto":chooseImport(true);break;
+      case "folder":nativeCommand("show_data_folder");break;
+      case "resource":nativeCommand("open_resource",{resource:el.dataset.resource});break;
+      case "retry":desktopStore.retry();break;
       case "csv":scheduleCSV();break;
       case "cash":cashDialog();break;
       case "target":targetDialog();break;
       case "details":paymentDetails();break;
-      case "print":paper();window.print();break;
+      case "print":
+        paper();
+        if (nativeMode && /Mac/.test(navigator.platform)) nativeCommand("print_summary");
+        else window.print();
+        break;
       case "help":help();break;
     }
   }
@@ -847,6 +945,6 @@
       render();
     }
   });
-  load();
-  render(true);
+  if (nativeMode) startDesktop();
+  else { load(); render(true); }
 })();

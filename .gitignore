@@ -8,3 +8,10 @@ coverage/
 *.xlsx
 *.pdf
 *.local.*
+dist/
+src-tauri/target/
+src-tauri/gen/
+*.sqlite*
+*.db
+*.db-*
+.tauri/
